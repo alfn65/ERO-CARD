@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>ERO CARD ERAFONE TANGKAB · Cloud Sales Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f3f4f6;
+      color: #111827;
+      margin: 0;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e5e7eb; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: #9ca3af; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6b7280; }
+
+    .header-dark {
+      background: linear-gradient(135deg, #111827 0%, #1f2937 70%, #27272a 100%);
+    }
+    .input-field {
+      width: 100%;
+      border: 1.5px solid #d1d5db;
+      border-radius: 0.75rem;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.88rem;
+      background-color: #ffffff;
+      color: #111827;
+      transition: all 0.15s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #ff6900;
+      box-shadow: 0 0 0 3px rgba(255, 105, 0, 0.15);
+    }
+    .card-box {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 1rem;
+      box-shadow: 0 4px 16px rgba(17, 24, 39, 0.04);
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-fast {
+      animation: spinSlow 0.8s linear infinite;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+</head>
+<body class="antialiased pb-16">
+
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- HEADER & STATUS KONEKSI GOOGLE SHEETS -->
+    <header class="header-dark text-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-flex items-center rounded-md overflow-hidden shadow-xs">
+              <img src="data:image/png;base64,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" alt="erafone" class="h-5 sm:h-6 w-auto object-contain block" />
+            </span>
+            <span id="connBadge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/30">
+              <span id="connDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="connText">Mode Offline / Belum Terkoneksi</span>
+            </span>
+            <span id="queueBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-red-500/25 text-red-200 border border-red-400/40">
+              ⏳ <span id="queueCount">0</span> Antrean Belum Sync
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white">
+            ERO CARD ERAFONE TANGKAB
+          </h1>
+          <p class="text-gray-300 text-xs sm:text-sm mt-1">
+            Cloud Sync Google Sheets · Qty, Value, AR &amp; SOB Tracker (31 Staff ERO · 10 Matrix)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button id="btnSyncNow" onclick="syncAllWithCloud(true)" class="bg-white/10 hover:bg-white/20 active:scale-[0.98] border border-white/15 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer">
+            <svg id="syncIcon" class="w-4 h-4 text-[#ff6900]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Sync Sekarang</span>
+          </button>
+
+          <button onclick="openSetupModal()" class="bg-[#ff6900] hover:bg-[#e05d00] active:scale-[0.98] text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-lg shadow-orange-950/30 transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+            <span>Pengaturan &amp; Script Google Sheets</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="grid grid-cols-3 sm:flex sm:items-center gap-2 mt-4 mb-5 no-print">
+      <button id="navTabDashboard" onclick="switchTab('dashboard')" class="px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#111827] text-white shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+        <span>📊 Dashboard Utama</span>
+      </button>
+      <button id="navTabInput" onclick="switchTab('input')" class="px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 transition flex items-center justify-center gap-2 cursor-pointer">
+        <span>✍️ Input Report Staff</span>
+      </button>
+      <button id="navTabTarget" onclick="switchTab('target')" class="px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 transition flex items-center justify-center gap-2 cursor-pointer">
+        <span>🎯 Set Target Bulanan</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: DASHBOARD UTAMA -->
+    <section id="tabDashboard" class="space-y-6">
+      <!-- FILTER BAR: RENTANG TANGGAL SIMPEL + SEARCHABLE ERO FILTER -->
+      <div class="card-box p-4 sm:p-5 flex flex-col gap-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex flex-wrap items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5">
+              <label for="startDate" class="text-xs font-bold text-gray-500">Dari:</label>
+              <input type="date" id="startDate" class="bg-transparent text-xs sm:text-sm font-extrabold text-gray-900 focus:outline-none cursor-pointer" onchange="onDateRangeChange()" />
+              <span class="text-xs font-extrabold text-gray-400">s/d</span>
+              <label for="endDate" class="sr-only">Sampai Tanggal</label>
+              <input type="date" id="endDate" class="bg-transparent text-xs sm:text-sm font-extrabold text-gray-900 focus:outline-none cursor-pointer" onchange="onDateRangeChange()" />
+              <button type="button" onclick="setTodayRange()" class="ml-1 px-2.5 py-1 rounded-lg bg-white hover:bg-orange-50 border border-gray-300 text-[11px] font-extrabold text-gray-800 transition cursor-pointer">
+                Hari Ini
+              </button>
+              <button type="button" onclick="setMonthRange()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-orange-50 border border-gray-300 text-[11px] font-extrabold text-gray-800 transition cursor-pointer">
+                Awal Bln s/d Akhir
+              </button>
+            </div>
+
+            <!-- SEARCHABLE FILTER ERO -->
+            <div class="relative flex flex-wrap items-center gap-1.5 bg-gray-50 border border-gray-200 rounded-xl px-2.5 py-1">
+              <label for="searchEroInput" class="text-xs font-bold text-gray-500">Cari ERO:</label>
+              <input
+                type="text"
+                id="searchEroInput"
+                placeholder="Ketik nama ERO..."
+                autocomplete="off"
+                oninput="onSearchEroInput(this.value)"
+                onfocus="openEroSearchDropdown()"
+                class="bg-white border border-gray-300 rounded-lg px-2.5 py-1 text-xs font-bold text-gray-900 w-40 sm:w-48 focus:outline-none focus:border-[#ff6900]"
+              />
+              <select id="filterStaff" class="bg-transparent text-xs font-extrabold text-gray-900 focus:outline-none cursor-pointer max-w-[190px]" onchange="onSelectStaffDropdown(this.value)">
+                <option value="ALL">Semua ERO (31)</option>
+              </select>
+              <button type="button" id="btnClearEro" onclick="clearEroFilter()" class="hidden text-[11px] font-black text-red-600 hover:text-red-800 px-1.5 py-0.5 rounded bg-red-50 cursor-pointer" title="Reset Filter ERO">
+                ✕
+              </button>
+
+              <div id="eroDropdownMenu" class="hidden absolute left-0 top-full mt-1.5 w-72 max-h-60 overflow-y-auto bg-white border border-gray-200 rounded-xl shadow-xl z-30 p-1"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5">
+            <div id="runRateSummaryBadge" class="text-xs font-bold text-gray-600 bg-orange-50 border border-orange-200/80 px-3 py-1.5 rounded-xl">
+              Periode: -
+            </div>
+            <button onclick="copyWhatsAppReport()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer no-print">
+              <span>📋 Copy Laporan WA</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 MATRIX KPI CARDS UTAMA -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm sm:text-base font-black text-gray-900 flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-[#ff6900] rounded-full"></span>
+            <span id="kpiSectionTitle">Ringkasan 10 Matrix Utama</span>
+          </h2>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <span id="lastSyncLabel" class="text-[11px] font-semibold text-gray-500 mr-1">Terakhir sync: Belum pernah</span>
+            <button type="button" id="btnCaptureKpi" onclick="captureKpiForWhatsApp()" class="bg-[#ff6900] hover:bg-[#e05d00] active:scale-[0.98] text-white text-xs font-extrabold px-3.5 py-1.5 rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+              <span>📸 Capture Share WA</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="kpiCaptureArea" class="rounded-2xl bg-[#f3f4f6] p-1">
+          <div id="kpiCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+      </div>
+
+      <!-- SPOTLIGHT: TOP 5 VS MOST UNDER 5 PER MATRIX -->
+      <div class="card-box p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ff6900]">TOP 5 vs MOST UNDER 5 Ranking</span>
+            <h3 class="text-base sm:text-lg font-black text-gray-900">
+              5 ERO TOP vs 5 ERO MOST UNDER Per Matrix (<span id="spotlightPeriodText">Periode Terpilih</span>)
+            </h3>
+          </div>
+          <p class="text-xs text-gray-500">Accessories &amp; Boltech dinilai dari AR/SOB %; matrix lain dari % pencapaian target (atau share)</p>
+        </div>
+
+        <div id="spotlightGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- TABEL REKAPITULASI 10 MATRIX PER ERO (BISA SORT TERENDAH <-> TERTINGGI) -->
+      <div class="card-box p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-gray-900">
+              Tabel Rekapitulasi 10 Matrix Per ERO (<span id="tablePeriodText">Periode Terpilih</span>)
+            </h3>
+            <p class="text-xs text-gray-500">Klik header kolom atau gunakan kontrol sort di kanan untuk mengurutkan dari terendah ke tertinggi atau sebaliknya</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <div class="flex items-center gap-1.5 bg-gray-50 border border-gray-200 rounded-xl px-2.5 py-1.5">
+              <label for="sortMatrixSelect" class="text-[11px] font-extrabold text-gray-600">Sort:</label>
+              <select id="sortMatrixSelect" onchange="onSortControlChange()" class="bg-transparent text-xs font-extrabold text-gray-900 focus:outline-none cursor-pointer">
+                <option value="all_category_val">10. All Category (Value)</option>
+                <option value="all_category_qty">10. All Category (Qty)</option>
+                <option value="device_val">1. Device (Value)</option>
+                <option value="device_qty">1. Device (Qty)</option>
+                <option value="accessories_val">2. Accessories (Value)</option>
+                <option value="accessories_qty">2. Accessories (Qty)</option>
+                <option value="acc_ar_pct">2. AR Accessories (%)</option>
+                <option value="acc_sob_pct">2. SOB Accessories (%)</option>
+                <option value="boltech_val">3. Boltech (Value)</option>
+                <option value="boltech_qty">3. Boltech (Qty)</option>
+                <option value="boltech_ar_pct">3. AR Boltech (%)</option>
+                <option value="boltech_sob_pct">3. SOB Boltech (%)</option>
+                <option value="indosat_val">4. Indosat (Value)</option>
+                <option value="indosat_qty">4. Indosat (Qty)</option>
+                <option value="xl_val">5. XL (Value)</option>
+                <option value="xl_qty">5. XL (Qty)</option>
+                <option value="telkomsel_val">6. Telkomsel (Value)</option>
+                <option value="telkomsel_qty">6. Telkomsel (Qty)</option>
+                <option value="tv_val">7. TV (Value)</option>
+                <option value="tv_qty">7. TV (Qty)</option>
+                <option value="laptop_val">8. Laptop (Value)</option>
+                <option value="laptop_qty">8. Laptop (Qty)</option>
+                <option value="medpoin_val">9. Medpoin (Value)</option>
+                <option value="medpoin_qty">9. Medpoin (Qty)</option>
+              </select>
+              <button type="button" id="btnSortDirection" onclick="toggleSortDirection()" class="px-2.5 py-1 rounded-lg bg-[#111827] hover:bg-gray-800 text-white text-[11px] font-extrabold transition cursor-pointer">
+                ↓ Tertinggi ke Terendah
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 bg-orange-50/80 border border-orange-200/80 rounded-xl px-2 py-1 text-[11px]">
+              <button type="button" onclick="quickSortMetric('acc_ar_pct')" class="px-2 py-1 rounded-lg bg-white hover:bg-orange-100 border border-orange-200 font-extrabold text-gray-800 cursor-pointer">AR Acc</button>
+              <button type="button" onclick="quickSortMetric('acc_sob_pct')" class="px-2 py-1 rounded-lg bg-white hover:bg-orange-100 border border-orange-200 font-extrabold text-gray-800 cursor-pointer">SOB Acc</button>
+              <button type="button" onclick="quickSortMetric('boltech_ar_pct')" class="px-2 py-1 rounded-lg bg-white hover:bg-orange-100 border border-orange-200 font-extrabold text-gray-800 cursor-pointer">AR Boltech</button>
+              <button type="button" onclick="quickSortMetric('boltech_sob_pct')" class="px-2 py-1 rounded-lg bg-white hover:bg-orange-100 border border-orange-200 font-extrabold text-gray-800 cursor-pointer">SOB Boltech</button>
+            </div>
+            <button onclick="exportCSV()" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-gray-300 hover:bg-gray-50 text-gray-700 cursor-pointer">
+              ⬇ Download CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-gray-200">
+          <table class="w-full text-left border-collapse min-w-[1420px]">
+            <thead>
+              <tr id="summaryTableHeadRow" class="bg-[#111827] text-white text-[11px] uppercase tracking-wider">
+                <th class="py-3 px-3 font-extrabold sticky left-0 bg-[#111827] z-10 cursor-pointer hover:bg-gray-800 select-none" onclick="sortTableByColumn('staff')">
+                  Nama ERO <span id="sortInd_staff" class="text-orange-300"></span>
+                </th>
+                <th class="py-3 px-2 font-extrabold text-right cursor-pointer hover:bg-gray-800 select-none" onclick="sortTableByColumn('device_val')">
+                  1. Device <span id="sortInd_device" class="text-orange-300"></span><br><span class="text-[10px] font-normal text-gray-300">Qty / Value</span>
+                </th>
+                <th class="py-3 px-2 font-extrabold text-right cursor-pointer hover:bg-gray-800 select-none" onclick="sortTableByColumn('accessories_val')">
+                  2. Accessories <span id="sortInd_accessories" class="text-orange-300"></span><br><span class="text-[10px] font-normal text-orange-300">Qty · Val · AR% · SOB%</span>
+                </th>
+                <th class="py-3 px-2 font-extrabold text-right cursor-pointer hover:bg-gray-800 select-none" onclick="sortTableByColumn('boltech_val')">
+                  3. Boltech <span id="sortInd_boltech" class="text-orange-300"></span><br><span class="text-[10px] font-normal text-orange-300">Qty · Val · AR% · SOB%</span>
+                </th>
+                <th class="py-3 px-2 font-extrabold text-right cursor-pointer hover:bg-gray-800 select-none" onclick="sortTableByColumn('indosat_val')">
+                  4. Indosat <span id="sortInd_indosat" class="text-orange-300"></span><br><span class="text-[10px] font-normal text-gray-300">Qty / Value</span>
+                </th>
+                <th class="py-3 px-2 font-extrabold text-right cursor-pointer hover:bg-gray-800 select-none" onclick="sortTableByColumn('xl_val')">
+                  5. XL <span id="sortInd_xl" class="text-orange-300"></span><br><span class="text-[10px] font-normal text-gray-300">Qty / Value</span>
+                </th>
+                <th class="py-3 px-2 font-extrabold text-right cursor-pointer hover:bg-gray-800 select-none" onclick="sortTableByColumn('telkomsel_val')">
+                  6. Telkomsel <span id="sortInd_telkomsel" class="text-orange-300"></span><br><span class="text-[10px] font-normal text-gray-300">Qty / Value</span>
+                </th>
+                <th class="py-3 px-2 font-extrabold text-right cursor-pointer hover:bg-gray-800 select-none" onclick="sortTableByColumn('tv_val')">
+                  7. TV <span id="sortInd_tv" class="text-orange-300"></span><br><span class="text-[10px] font-normal text-gray-300">Qty / Value</span>
+                </th>
+                <th class="py-3 px-2 font-extrabold text-right cursor-pointer hover:bg-gray-800 select-none" onclick="sortTableByColumn('laptop_val')">
+                  8. Laptop <span id="sortInd_laptop" class="text-orange-300"></span><br><span class="text-[10px] font-normal text-gray-300">Qty / Value</span>
+                </th>
+                <th class="py-3 px-2 font-extrabold text-right cursor-pointer hover:bg-gray-800 select-none" onclick="sortTableByColumn('medpoin_val')">
+                  9. Medpoin <span id="sortInd_medpoin" class="text-orange-300"></span><br><span class="text-[10px] font-normal text-gray-300">Qty / Value</span>
+                </th>
+                <th class="py-3 px-2 font-extrabold text-right bg-orange-950/80 text-orange-200 cursor-pointer hover:bg-orange-900 select-none" onclick="sortTableByColumn('all_category_val')">
+                  10. All Category <span id="sortInd_all_category" class="text-white">↓</span><br><span class="text-[10px] font-normal text-orange-300">Total Qty / Value</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="staffSummaryBody" class="divide-y divide-gray-100 text-xs"></tbody>
+            <tfoot id="staffSummaryFoot" class="bg-gray-100 font-extrabold text-xs border-t-2 border-gray-300"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INPUT REPORT STAFF -->
+    <section id="tabInput" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 card-box p-5 sm:p-6">
+          <div class="border-b border-gray-100 pb-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ff6900]">ERO DAILY SALES ENTRY &amp; EDITOR</span>
+                <span id="entryModeBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-gray-100 text-gray-700 border border-gray-200">
+                  ➕ INPUT BARU
+                </span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-black text-gray-900 mt-1">Input &amp; Edit Laporan Penjualan Harian (Qty &amp; Value)</h2>
+              <p class="text-xs text-gray-500 mt-0.5">
+                Pilih <strong>Tanggal Laporan</strong> &amp; <strong>Nama ERO</strong> yang ingin diedit. Kunci unik <code class="font-mono text-[11px]">Tanggal + Nama ERO</code> otomatis menimpa baris lama tanpa membuat data ganda.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <label for="quickEditDatePicker" class="sr-only">Pilih Tanggal Edit</label>
+              <input type="date" id="quickEditDatePicker" title="Pilih tanggal yang ingin diedit" onchange="applyQuickEditDate(this.value)" class="input-field text-xs font-extrabold py-2 px-2.5 w-auto cursor-pointer" />
+              <button type="button" onclick="focusEditBySelectedDate()" class="bg-[#111827] hover:bg-gray-800 text-white text-xs font-extrabold px-3 py-2 rounded-xl transition cursor-pointer whitespace-nowrap">
+                ✏️ Edit Tanggal Ini
+              </button>
+            </div>
+          </div>
+
+          <form id="salesInputForm" onsubmit="submitSalesToCloud(event)" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-extrabold text-gray-700 mb-1.5">Cari / Pilih Nama Staff (ERO)</label>
+                <input type="text" id="inputStaffSearch" placeholder="Ketik untuk memfilter nama ERO..." oninput="filterInputStaffOptions(this.value)" class="input-field text-xs py-1.5 px-2.5 mb-1.5" />
+                <select id="inStaff" required class="input-field font-extrabold" onchange="prefillFormFromExisting()"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-gray-700 mb-1.5">Tanggal Laporan</label>
+                <input type="date" id="inDate" required class="input-field font-bold" onchange="onInputDateChange(this.value)" />
+              </div>
+            </div>
+
+            <div id="existingRowBanner" class="hidden bg-amber-50 border border-amber-200 text-amber-900 text-xs px-3.5 py-3 rounded-xl space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold">
+                  ℹ️ Data untuk <span id="existingMetaLabel" class="font-black underline">staf &amp; tanggal ini</span> sudah tercatat di <span id="existingAllCatSummary" class="font-black">-</span>.
+                </div>
+                <button type="button" onclick="resetToFreshDraft()" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 cursor-pointer">
+                  Kosongkan Form
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 border-t border-amber-200/80">
+                <label class="flex items-start gap-2 p-2 rounded-lg bg-white/90 border border-amber-200 cursor-pointer">
+                  <input type="radio" name="saveMode" id="modeReplace" value="replace" checked onchange="onSaveModeChange()" class="mt-0.5 accent-[#ff6900]" />
+                  <span class="leading-snug">
+                    <span class="block font-black text-gray-900">✏️ Edit / Ganti Nilai</span>
+                    <span class="block text-[11px] text-gray-600">Simpan angka di form sebagai nilai final tanggal tersebut.</span>
+                  </span>
+                </label>
+                <label class="flex items-start gap-2 p-2 rounded-lg bg-white/90 border border-amber-200 cursor-pointer">
+                  <input type="radio" name="saveMode" id="modeAdd" value="add" onchange="onSaveModeChange()" class="mt-0.5 accent-[#ff6900]" />
+                  <span class="leading-snug">
+                    <span class="block font-black text-emerald-900">➕ Tambah Data Ketinggalan</span>
+                    <span class="block text-[11px] text-gray-600">Input angka yang lupa dihitung; otomatis ditambah ke data lama.</span>
+                  </span>
+                </label>
+              </div>
+              <div id="addModePreviewBox" class="hidden text-[11px] font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5"></div>
+            </div>
+
+            <div id="matrixInputRowsContainer" class="space-y-3"></div>
+
+            <!-- MATRIX KE-10: PERFORMANCE ALL CATEGORY (OTOMATIS TERISI JUMLAH SEMUA CATEGORY) -->
+            <div class="p-4 rounded-xl bg-orange-50/90 border-2 border-[#ff6900]/70 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black text-gray-900 uppercase tracking-wide">10. Performance All Category (Otomatis Jumlah Semua Category)</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#ff6900] text-white">AUTO FILL</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Total Qty (Otomatis)</label>
+                  <input type="text" id="in_all_category_qty" readonly tabindex="-1" class="input-field font-black bg-orange-100/70 border-orange-300 text-gray-900 cursor-not-allowed" value="0" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Total Value / Rp (Otomatis)</label>
+                  <input type="text" id="in_all_category_val" readonly tabindex="-1" class="input-field font-black bg-orange-100/70 border-orange-300 text-[#ff6900] cursor-not-allowed" value="0" />
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+              <button type="submit" id="btnSubmitSales" class="flex-1 bg-[#ff6900] hover:bg-[#e05d00] active:scale-[0.99] text-white font-black py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>☁️ Kirim &amp; Simpan ke Google Sheets</span>
+              </button>
+              <button type="button" onclick="clearSalesInputFields()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-3.5 px-4 rounded-xl transition cursor-pointer">
+                Reset
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="card-box p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-black text-gray-900">Status Input Staff</h3>
+                <p id="inputStatusDateText" class="text-xs text-gray-500">Tanggal: -</p>
+              </div>
+              <span id="inputSubmittedBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">
+                0 / 31 Staff
+              </span>
+            </div>
+
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-3 mb-3 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="statusCheckDate" class="text-xs font-extrabold text-gray-700">Cek Tanggal:</label>
+                <input type="date" id="statusCheckDate" onchange="onStatusCheckDateChange(this.value)" class="bg-white border border-gray-300 rounded-lg px-2.5 py-1 text-xs font-extrabold text-gray-900 focus:outline-none focus:border-[#ff6900] cursor-pointer" />
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5 bg-gray-200/70 p-1 rounded-lg text-[11px] font-extrabold">
+                <button type="button" id="btnFilterStatusAll" onclick="setStatusFilterMode('ALL')" class="py-1 rounded-md bg-white text-gray-900 shadow-2xs cursor-pointer">
+                  Semua (31)
+                </button>
+                <button type="button" id="btnFilterStatusMissing" onclick="setStatusFilterMode('MISSING')" class="py-1 rounded-md text-gray-700 hover:bg-white/60 cursor-pointer">
+                  Belum Setor
+                </button>
+                <button type="button" id="btnFilterStatusDone" onclick="setStatusFilterMode('DONE')" class="py-1 rounded-md text-gray-700 hover:bg-white/60 cursor-pointer">
+                  Sudah Setor
+                </button>
+              </div>
+
+              <div id="missingStaffSummaryBox" class="text-xs bg-red-50 border border-red-200 text-red-800 rounded-lg p-2.5 leading-relaxed"></div>
+            </div>
+
+            <div id="staffChecklistContainer" class="space-y-2 max-h-[540px] overflow-y-auto pr-1"></div>
+
+            <div class="mt-4 pt-4 border-t border-gray-100">
+              <button onclick="copyWhatsAppReport('checkdate')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition cursor-pointer">
+                📋 Copy Rekap Tanggal Terpilih ke WA
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SET TARGET BULANAN (PER NAMA ERO + FILTER ERO) -->
+    <section id="tabTarget" class="hidden">
+      <div class="max-w-5xl mx-auto card-box p-5 sm:p-7">
+        <div class="border-b border-gray-100 pb-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ff6900]">ERO CARD ERAFONE TANGKAB · MONTHLY TARGET PER ERO</span>
+            <h2 class="text-lg sm:text-xl font-black text-gray-900">Set Target Bulanan Per Nama ERO (Qty &amp; Value — 10 Matrix)</h2>
+            <p class="text-xs text-gray-500 mt-0.5">
+              Pilih atau cari nama ERO untuk mengatur target bulanannya. Matrix ke-10 (All Category) dapat dihitung otomatis dari 9 matrix atau diisi langsung.
+            </p>
+          </div>
+        </div>
+
+        <!-- FILTER & PILIH NAMA ERO DI TAB TARGET -->
+        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 mb-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-5">
+            <label for="targetFilterSearchInput" class="block text-xs font-extrabold text-gray-700 mb-1">Filter / Cari Nama ERO</label>
+            <input
+              type="text"
+              id="targetFilterSearchInput"
+              placeholder="Ketik nama ERO untuk memfilter..."
+              oninput="onTargetSearchFilter(this.value)"
+              class="input-field text-xs font-bold"
+            />
+          </div>
+          <div class="md:col-span-5">
+            <label for="targetEroSelect" class="block text-xs font-extrabold text-gray-700 mb-1">Nama ERO Terpilih</label>
+            <select
+              id="targetEroSelect"
+              onchange="onTargetEroChange(this.value)"
+              class="input-field text-xs font-extrabold"
+            ></select>
+          </div>
+          <div class="md:col-span-2 flex gap-2">
+            <button
+              type="button"
+              onclick="resetTargetEroFilter()"
+              class="w-full bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 font-extrabold text-xs py-2.5 px-3 rounded-xl transition cursor-pointer"
+              title="Tampilkan semua 31 ERO"
+            >
+              Reset Filter
+            </button>
+          </div>
+        </div>
+
+        <form id="monthlyTargetForm" onsubmit="submitTargetsToCloud(event)" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-orange-50/70 border border-orange-200/80 rounded-xl px-4 py-2.5">
+            <div class="text-xs font-extrabold text-gray-900">
+              Target untuk: <span id="activeTargetEroLabel" class="text-[#ff6900] font-black">-</span>
+            </div>
+            <button
+              type="button"
+              onclick="autoSumAllCategoryTarget()"
+              class="text-xs font-extrabold bg-white hover:bg-orange-100 border border-orange-300 text-gray-900 px-3 py-1.5 rounded-lg transition cursor-pointer"
+            >
+              🧮 Hitung Otomatis All Category (Dari 9 Matrix)
+            </button>
+          </div>
+
+          <div id="targetInputRowsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+          <div class="pt-3 flex flex-wrap items-center justify-between gap-3">
+            <div id="targetFilteredCountText" class="text-xs font-semibold text-gray-500"></div>
+            <button type="submit" id="btnSaveTarget" class="w-full sm:w-auto bg-[#111827] hover:bg-gray-800 active:scale-[0.99] text-white font-black py-3.5 px-6 rounded-xl shadow-md transition cursor-pointer">
+              💾 Simpan Target ERO &amp; Sync ke Google Sheets
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL SETUP GOOGLE APPS SCRIPT -->
+  <div id="setupModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3.5 mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ff6900]">Google Sheets Cloud Integration</span>
+          <h3 class="text-lg sm:text-xl font-black text-gray-900">Pengaturan &amp; Script Google Sheets</h3>
+        </div>
+        <button onclick="closeSetupModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600 cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-5 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-orange-50/70 border border-orange-200 space-y-3">
+          <label class="block text-xs font-black text-gray-900 uppercase tracking-wide">
+            1. Tempel Google Apps Script Web App URL
+          </label>
+          <input type="url" id="inputApiUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="input-field font-mono text-xs" />
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="saveAndTestApiUrl()" id="btnTestConn" class="bg-[#ff6900] hover:bg-[#e05d00] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer">
+              ✅ Simpan &amp; Tes Koneksi
+            </button>
+            <button type="button" onclick="disconnectApiUrl()" class="bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 font-bold text-xs px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+              Putuskan Koneksi
+            </button>
+          </div>
+
+          <div id="shareLinkBox" class="hidden pt-3 border-t border-orange-200/80 space-y-1.5">
+            <div class="text-xs font-extrabold text-emerald-800">
+              🔗 Link Otomatis Terhubung untuk 31 Staff ERO Tangkab:
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="shareableUrlOutput" readonly class="input-field font-mono text-[11px] bg-white" />
+              <button type="button" onclick="copyShareableUrl()" class="shrink-0 bg-[#111827] hover:bg-gray-800 text-white text-xs font-bold px-3.5 rounded-xl cursor-pointer">
+                Copy Link
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-2">
+          <div class="text-xs font-black text-gray-900 uppercase tracking-wide">
+            2. Panduan Cepat Pemasangan di Google Sheets
+          </div>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs text-gray-700 leading-relaxed">
+            <li>Buka <strong>Google Sheets</strong> baru, lalu klik <strong>Extensions &gt; Apps Script</strong>.</li>
+            <li>Hapus kode bawaan, <strong>Paste</strong> kode di bawah ini, lalu klik <strong>Save</strong>.</li>
+            <li>Klik <strong>Deploy &gt; New deployment</strong> &rarr; pilih <strong>Web app</strong> &rarr; atur <em>Execute as</em>: <strong>Me</strong> dan <em>Who has access</em>: <strong>Anyone</strong> &rarr; klik <strong>Deploy</strong> dan salin Web App URL (berakhiran <code class="font-mono">/exec</code>).</li>
+          </ol>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-gray-900 uppercase tracking-wide">
+              3. Kode Google Apps Script (Qty &amp; Value · 10 Matrix &amp; Target Per ERO)
+            </span>
+            <button type="button" onclick="copyAppsScriptCode()" class="bg-[#111827] hover:bg-gray-800 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+              <span>📋 Copy Kode Apps Script</span>
+            </button>
+          </div>
+
+          <pre id="appsScriptCodeBlock" class="bg-gray-900 text-emerald-300 p-3.5 rounded-xl text-[11px] font-mono overflow-x-auto max-h-64 leading-relaxed select-all">const SHEET_SALES = 'Sales_Log';
+const SHEET_TARGET = 'Target_Bulanan';
+
+const INPUT_MATRIX_KEYS = [
+  'device', 'accessories', 'boltech',
+  'indosat', 'xl', 'telkomsel',
+  'tv', 'laptop', 'medpoin'
+];
+
+const ALL_MATRIX_KEYS = [...INPUT_MATRIX_KEYS, 'all_category'];
+
+function withAllCategory(obj) {
+  const out = Object.assign({}, obj);
+  let sumQty = 0;
+  let sumVal = 0;
+  INPUT_MATRIX_KEYS.forEach(k => {
+    sumQty += Number(out[k + '_qty']) || 0;
+    sumVal += Number(out[k + '_val']) || 0;
+  });
+  out.all_category_qty = sumQty;
+  out.all_category_val = sumVal;
+  return out;
+}
+
+function setupSheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  let salesSheet = ss.getSheetByName(SHEET_SALES);
+  if (!salesSheet) {
+    salesSheet = ss.insertSheet(SHEET_SALES);
+    const headers = ['ID_Unik', 'Tanggal', 'Staff'];
+    ALL_MATRIX_KEYS.forEach(k => {
+      const cap = k.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('_');
+      headers.push(cap + '_Qty', cap + '_Value');
+    });
+    headers.push('Updated_At');
+    salesSheet.appendRow(headers);
+    salesSheet.getRange(1, 1, 1, headers.length).setFontWeight('bold').setBackground('#111827').setFontColor('#ffffff');
+    salesSheet.setFrozenRows(1);
+  }
+
+  let targetSheet = ss.getSheetByName(SHEET_TARGET);
+  if (!targetSheet) {
+    targetSheet = ss.insertSheet(SHEET_TARGET);
+    const tCols = ['Staff'];
+    ALL_MATRIX_KEYS.forEach(k => {
+      tCols.push(k + '_qty', k + '_val');
+    });
+    targetSheet.appendRow(tCols);
+    targetSheet.getRange(1, 1, 1, tCols.length).setFontWeight('bold').setBackground('#ff6900').setFontColor('#ffffff');
+    targetSheet.setFrozenRows(1);
+  }
+  return { salesSheet, targetSheet };
+}
+
+function normalizeDateIso(rawVal, fallbackId) {
+  const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
+  if (rawVal instanceof Date && !isNaN(rawVal.getTime())) {
+    return Utilities.formatDate(rawVal, tz, 'yyyy-MM-dd');
+  }
+  const s = String(rawVal || '').trim();
+  const isoMatch = s.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (isoMatch) return isoMatch[1];
+
+  if (fallbackId) {
+    const idMatch = String(fallbackId).match(/^(\d{4}-\d{2}-\d{2})_/);
+    if (idMatch) return idMatch[1];
+  }
+
+  const d = new Date(s);
+  if (!isNaN(d.getTime())) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+  return s.slice(0, 10);
+}
+
+function doGet(e) {
+  try {
+    const { salesSheet, targetSheet } = setupSheets();
+    const salesData = salesSheet.getDataRange().getValues();
+    const reports = [];
+
+    for (let i = 1; i < salesData.length; i++) {
+      const row = salesData[i];
+      if (!row[1] || !row[2]) continue;
+      const dateStr = normalizeDateIso(row[1], row[0]);
+
+      const rec = {
+        id: String(row[0]),
+        date: dateStr,
+        staff: String(row[2]).trim()
+      };
+
+      let colIdx = 3;
+      ALL_MATRIX_KEYS.forEach(k => {
+        rec[k + '_qty'] = Number(row[colIdx]) || 0;
+        rec[k + '_val'] = Number(row[colIdx + 1]) || 0;
+        colIdx += 2;
+      });
+
+      reports.push(withAllCategory(rec));
+    }
+
+    const targetData = targetSheet.getDataRange().getValues();
+    const targetsByStaff = {};
+    if (targetData.length > 1) {
+      const headerRow = targetData[0].map(h => String(h).trim());
+      for (let j = 1; j < targetData.length; j++) {
+        const tRow = targetData[j];
+        if (!tRow[0]) continue;
+        const staffName = String(tRow[0]).trim();
+        const entry = {};
+        for (let c = 1; c < headerRow.length; c++) {
+          const hKey = headerRow[c];
+          if (hKey && hKey !== 'Key') {
+            entry[hKey] = Number(tRow[c]) || 0;
+          }
+        }
+        targetsByStaff[staffName] = withAllCategory(entry);
+      }
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok', reports, targetsByStaff }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  try {
+    const { salesSheet, targetSheet } = setupSheets();
+    const payload = JSON.parse(e.postData.contents);
+
+    if (payload.action === 'upsertSales') {
+      const items = Array.isArray(payload.items) ? payload.items : [payload.item];
+      const existingValues = salesSheet.getDataRange().getValues();
+      const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
+
+      items.forEach(rawItem => {
+        const item = withAllCategory(rawItem);
+        const cleanDate = normalizeDateIso(item.date, item.id);
+        const cleanStaff = String(item.staff || '').trim();
+        const uniqueId = cleanDate + '_' + cleanStaff;
+        const nowStr = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm:ss');
+        const rowValues = [uniqueId, "'" + cleanDate, cleanStaff];
+        ALL_MATRIX_KEYS.forEach(k => {
+          rowValues.push(Number(item[k + '_qty']) || 0, Number(item[k + '_val']) || 0);
+        });
+        rowValues.push(nowStr);
+
+        let foundRowIndex = -1;
+        for (let i = 1; i < existingValues.length; i++) {
+          if (String(existingValues[i][0]) === uniqueId) {
+            foundRowIndex = i + 1;
+            break;
+          }
+        }
+
+        if (foundRowIndex > 0) {
+          salesSheet.getRange(foundRowIndex, 1, 1, rowValues.length).setValues([rowValues]);
+        } else {
+          salesSheet.appendRow(rowValues);
+          existingValues.push(rowValues);
+        }
+      });
+
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'ok', message: 'Sales saved' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (payload.action === 'saveTargets') {
+      const staffName = String(payload.staff || '').trim();
+      const t = withAllCategory(payload.targets || {});
+      if (!staffName) {
+        return ContentService
+          .createTextOutput(JSON.stringify({ status: 'error', message: 'Staff name required' }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+
+      const headers = ['Staff'];
+      ALL_MATRIX_KEYS.forEach(k => {
+        headers.push(k + '_qty', k + '_val');
+      });
+
+      const existing = targetSheet.getDataRange().getValues();
+      if (existing.length === 0) {
+        targetSheet.appendRow(headers);
+      }
+
+      const rowVals = [staffName];
+      ALL_MATRIX_KEYS.forEach(k => {
+        rowVals.push(Number(t[k + '_qty']) || 0, Number(t[k + '_val']) || 0);
+      });
+
+      let rowIdx = -1;
+      for (let i = 1; i < existing.length; i++) {
+        if (String(existing[i][0]).trim().toLowerCase() === staffName.toLowerCase()) {
+          rowIdx = i + 1;
+          break;
+        }
+      }
+
+      if (rowIdx > 0) {
+        targetSheet.getRange(rowIdx, 1, 1, rowVals.length).setValues([rowVals]);
+      } else {
+        targetSheet.appendRow(rowVals);
+      }
+
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'ok', message: 'Targets saved' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: 'Unknown action' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#111827] text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-200 z-50 border border-white/10">
+    Notifikasi
+  </div>
+
+  <script>
+    const STAFF_LIST = [
+      "Abram George Stephen Pakpahan",
+      "AGUNG KURNIAWAN",
+      "Ahmad Fadli",
+      "Ahmad Fathul Fajri",
+      "Ahmad Supandi",
+      "Alvin Adrian",
+      "Amanda Rizky Ardaniswari",
+      "Anandita Kurniawan",
+      "Della Gustina",
+      "Eli Saputra",
+      "Fanita Febriyanti",
+      "Intan Purnama Sari",
+      "Intan Sukmawati",
+      "Juwono",
+      "Kristina Sindi Nurfatika",
+      "M Thoriq Annawawi",
+      "Muhammad Ruhyana",
+      "Nadia Fitriani",
+      "Naufal Ibrahim",
+      "Nita Marlina",
+      "Perdi Setiawan",
+      "Raden Alfi Maysya Ferdinand",
+      "Rani Aptarina",
+      "Renaldi",
+      "Risma Resty Haryadi",
+      "Rizky Maulana Salam",
+      "Roby Ekin Pindonta Tarigan",
+      "Rostini",
+      "Wahyudi",
+      "Saiful Ikhlas",
+      "Septian Mulya Putra"
+    ];
+
+    const INPUT_MATRIX_LIST = [
+      { key: "device", label: "1. Performance Device", tag: "DEVICE", hasArSob: false, isTotal: false },
+      { key: "accessories", label: "2. Performance Accessories", tag: "ACC · AR & SOB", hasArSob: true, isTotal: false },
+      { key: "boltech", label: "3. Performance Boltech", tag: "BOLTECH · AR & SOB", hasArSob: true, isTotal: false },
+      { key: "indosat", label: "4. Performance Indosat", tag: "INDOSAT", hasArSob: false, isTotal: false },
+      { key: "xl", label: "5. Performance XL", tag: "XL", hasArSob: false, isTotal: false },
+      { key: "telkomsel", label: "6. Performance Telkomsel", tag: "TELKOMSEL", hasArSob: false, isTotal: false },
+      { key: "tv", label: "7. Performance TV", tag: "TV", hasArSob: false, isTotal: false },
+      { key: "laptop", label: "8. Performance Laptop", tag: "LAPTOP", hasArSob: false, isTotal: false },
+      { key: "medpoin", label: "9. Performance Medpoin", tag: "MEDPOIN", hasArSob: false, isTotal: false }
+    ];
+
+    const ALL_CATEGORY_MATRIX = {
+      key: "all_category",
+      label: "10. Performance All Category",
+      tag: "ALL CATEGORY TOTAL",
+      hasArSob: false,
+      isTotal: true
+    };
+
+    const MATRIX_LIST = [...INPUT_MATRIX_LIST, ALL_CATEGORY_MATRIX];
+
+    const STORAGE_KEYS = {
+      API_URL: "ero_tangkab_gas_url_v5",
+      REPORTS: "ero_tangkab_cloud_reports_v5",
+      TARGETS_BY_STAFF: "ero_tangkab_targets_by_staff_v5",
+      QUEUE: "ero_tangkab_offline_queue_v5",
+      LAST_SYNC: "ero_tangkab_last_sync_v5"
+    };
+
+    function buildEmptyMatrixTotals() {
+      const m = {};
+      MATRIX_LIST.forEach(mx => {
+        m[`${mx.key}_qty`] = 0;
+        m[`${mx.key}_val`] = 0;
+      });
+      return m;
+    }
+
+    function computeAllCategoryTotals(matrixObj) {
+      const out = { ...matrixObj };
+      let totalQty = 0;
+      let totalVal = 0;
+      INPUT_MATRIX_LIST.forEach(mx => {
+        totalQty += Number(out[`${mx.key}_qty`]) || 0;
+        totalVal += Number(out[`${mx.key}_val`]) || 0;
+      });
+      out.all_category_qty = totalQty;
+      out.all_category_val = totalVal;
+      return out;
+    }
+
+    function createEmptyStaffTargetsMap() {
+      const map = {};
+      STAFF_LIST.forEach(name => {
+        map[name] = buildEmptyMatrixTotals();
+      });
+      return map;
+    }
+
+    let apiUrl = "";
+    let isConnected = false;
+    let reports = [];
+    let targetsByStaff = createEmptyStaffTargetsMap();
+    let offlineQueue = [];
+
+    const todayISO = getTodayISO();
+    let startDate = getMonthStartISO(todayISO);
+    let endDate = todayISO;
+    let statusCheckDate = todayISO;
+    let statusFilterMode = "ALL";
+    let activeTargetStaff = STAFF_LIST[0];
+
+    // State sorting Tabel Rekapitulasi: default dari tertinggi ke terendah berdasarkan all_category_val
+    let sortField = "all_category_val";
+    let sortDir = "desc"; // "desc" = tertinggi ke terendah, "asc" = terendah ke tertinggi
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offset).toISOString().split("T")[0];
+    }
+
+    function getMonthStartISO(refDateStr) {
+      const base = refDateStr || getTodayISO();
+      return `${base.slice(0, 7)}-01`;
+    }
+
+    function getMonthEndISO(refDateStr) {
+      const base = refDateStr || getTodayISO();
+      const [y, m] = base.split("-").map(Number);
+      const lastDay = new Date(y, m, 0).getDate();
+      return `${y}-${String(m).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
+    }
+
+    function normalizeClientDate(val, fallbackId) {
+      if (!val && fallbackId) {
+        const mId = String(fallbackId).match(/^(\d{4}-\d{2}-\d{2})_/);
+        if (mId) return mId[1];
+      }
+      const s = String(val || "").trim();
+      const mIso = s.match(/^(\d{4}-\d{2}-\d{2})/);
+      if (mIso) return mIso[1];
+
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        const year = d.getFullYear() < 2000 ? new Date().getFullYear() : d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+      return s.slice(0, 10);
+    }
+
+    function normalizeReportRecord(rec) {
+      const cleanDate = normalizeClientDate(rec.date, rec.id);
+      const cleanStaff = String(rec.staff || "").trim();
+      const out = {
+        id: `${cleanDate}_${cleanStaff}`,
+        date: cleanDate,
+        staff: cleanStaff
+      };
+      INPUT_MATRIX_LIST.forEach(mx => {
+        out[`${mx.key}_qty`] = Number(rec[`${mx.key}_qty`]) || 0;
+        out[`${mx.key}_val`] = Number(rec[`${mx.key}_val`]) || 0;
+      });
+      return computeAllCategoryTotals(out);
+    }
+
+    function normalizeSingleTarget(rawObj) {
+      const base = buildEmptyMatrixTotals();
+      MATRIX_LIST.forEach(mx => {
+        if (rawObj && rawObj[`${mx.key}_qty`] !== undefined) {
+          base[`${mx.key}_qty`] = Number(rawObj[`${mx.key}_qty`]) || 0;
+        }
+        if (rawObj && rawObj[`${mx.key}_val`] !== undefined) {
+          base[`${mx.key}_val`] = Number(rawObj[`${mx.key}_val`]) || 0;
+        }
+      });
+      const computed = computeAllCategoryTotals(base);
+      const hasExplicitTotalQty = rawObj && rawObj.all_category_qty !== undefined && Number(rawObj.all_category_qty) > 0;
+      const hasExplicitTotalVal = rawObj && rawObj.all_category_val !== undefined && Number(rawObj.all_category_val) > 0;
+      if (!hasExplicitTotalQty) computed.all_category_qty = computeAllCategoryTotals(base).all_category_qty;
+      if (!hasExplicitTotalVal) computed.all_category_val = computeAllCategoryTotals(base).all_category_val;
+      return computed;
+    }
+
+    function getStaffTarget(staffName) {
+      const matchKey = Object.keys(targetsByStaff).find(
+        k => k.trim().toLowerCase() === String(staffName || "").trim().toLowerCase()
+      );
+      return normalizeSingleTarget(matchKey ? targetsByStaff[matchKey] : {});
+    }
+
+    function getAggregatedTargets(staffFilter = "ALL") {
+      if (staffFilter && staffFilter !== "ALL") {
+        return getStaffTarget(staffFilter);
+      }
+      const sum = buildEmptyMatrixTotals();
+      STAFF_LIST.forEach(name => {
+        const st = getStaffTarget(name);
+        MATRIX_LIST.forEach(mx => {
+          sum[`${mx.key}_qty`] += Number(st[`${mx.key}_qty`]) || 0;
+          sum[`${mx.key}_val`] += Number(st[`${mx.key}_val`]) || 0;
+        });
+      });
+      return sum;
+    }
+
+    function formatNumber(num) {
+      return Math.round(Number(num) || 0).toLocaleString("id-ID");
+    }
+
+    function formatPct(num) {
+      return `${(Number(num) || 0).toFixed(1)}%`;
+    }
+
+    function formatRupiahInput(el) {
+      const raw = el.value.replace(/\D/g, "");
+      el.value = raw ? Number(raw).toLocaleString("id-ID") : "";
+      updateInputAllCategoryPreview();
+    }
+
+    function parseNumberInput(val) {
+      if (!val) return 0;
+      return Number(String(val).replace(/\D/g, "")) || 0;
+    }
+
+    // Otomatis mengisi field 10. Performance All Category (Qty & Value) dari jumlah semua category yang diinput
+    function updateInputAllCategoryPreview() {
+      let qSum = 0;
+      let vSum = 0;
+      INPUT_MATRIX_LIST.forEach(mx => {
+        const qEl = document.getElementById(`in_${mx.key}_qty`);
+        const vEl = document.getElementById(`in_${mx.key}_val`);
+        if (qEl) qSum += parseNumberInput(qEl.value);
+        if (vEl) vSum += parseNumberInput(vEl.value);
+      });
+      const qInput = document.getElementById("in_all_category_qty");
+      const vInput = document.getElementById("in_all_category_val");
+      if (qInput) qInput.value = formatNumber(qSum);
+      if (vInput) vInput.value = formatNumber(vSum);
+    }
+
+    function calcArSob(matrixObj, key) {
+      const devQty = Number(matrixObj.device_qty) || 0;
+      const devVal = Number(matrixObj.device_val) || 0;
+      const itemQty = Number(matrixObj[`${key}_qty`]) || 0;
+      const itemVal = Number(matrixObj[`${key}_val`]) || 0;
+
+      const ar = devQty > 0 ? (itemQty / devQty) * 100 : 0;
+      const sob = devVal > 0 ? (itemVal / devVal) * 100 : 0;
+      return { ar, sob };
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2600);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg || "Berhasil disalin!");
+      } catch (err) {
+        showToast("Gagal menyalin teks.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function buildInputForms() {
+      const entryContainer = document.getElementById("matrixInputRowsContainer");
+      const targetContainer = document.getElementById("targetInputRowsContainer");
+
+      entryContainer.innerHTML = INPUT_MATRIX_LIST.map(mx => `
+        <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200/80 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-gray-800 uppercase tracking-wide">${mx.label}</span>
+            ${mx.hasArSob ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-orange-100 text-[#ff6900]">Hitung AR &amp; SOB</span>' : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">Qty (Unit)</label>
+              <input type="text" inputmode="numeric" id="in_${mx.key}_qty" placeholder="0" class="input-field font-bold" oninput="formatRupiahInput(this)" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">Value (Rp)</label>
+              <input type="text" inputmode="numeric" id="in_${mx.key}_val" placeholder="0" class="input-field font-bold" oninput="formatRupiahInput(this)" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      targetContainer.innerHTML = MATRIX_LIST.map(mx => `
+        <div class="p-3.5 rounded-xl ${mx.isTotal ? "bg-orange-50/80 border-2 border-orange-300" : "bg-gray-50 border border-gray-200/80"} space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-gray-900">${mx.label}</span>
+            ${mx.isTotal ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#ff6900] text-white">TOTAL 10</span>' : ''}
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">Target Qty</label>
+              <input type="text" inputmode="numeric" id="tgt_${mx.key}_qty" required class="input-field font-bold" oninput="formatRupiahInput(this)" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">Target Value (Rp)</label>
+              <input type="text" inputmode="numeric" id="tgt_${mx.key}_val" required class="input-field font-bold" oninput="formatRupiahInput(this)" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function initStaffDropdowns() {
+      const filterSel = document.getElementById("filterStaff");
+      const inputSel = document.getElementById("inStaff");
+      const targetSel = document.getElementById("targetEroSelect");
+
+      filterSel.innerHTML = `<option value="ALL">Semua ERO (${STAFF_LIST.length})</option>` +
+        STAFF_LIST.map(name => `<option value="${name}">${name}</option>`).join("");
+
+      inputSel.innerHTML = STAFF_LIST.map(name => `<option value="${name}">${name}</option>`).join("");
+
+      targetSel.innerHTML = STAFF_LIST.map(name => `<option value="${name}">${name}</option>`).join("");
+      targetSel.value = activeTargetStaff;
+      updateTargetFilteredCountLabel(STAFF_LIST.length);
+    }
+
+    function openEroSearchDropdown() {
+      renderEroDropdown(document.getElementById("searchEroInput").value);
+    }
+
+    function renderEroDropdown(query) {
+      const menu = document.getElementById("eroDropdownMenu");
+      const q = (query || "").trim().toLowerCase();
+      const matches = STAFF_LIST.filter(n => n.toLowerCase().includes(q));
+
+      if (!q && document.activeElement !== document.getElementById("searchEroInput")) {
+        menu.classList.add("hidden");
+        return;
+      }
+
+      const itemsHtml = [
+        `<button type="button" onclick="selectEroFromSearch('ALL')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-extrabold hover:bg-orange-50 text-gray-900 cursor-pointer">Semua ERO (${STAFF_LIST.length})</button>`,
+        ...matches.map(name => `
+          <button type="button" onclick="selectEroFromSearch('${name.replace(/'/g, "\\'")}')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-bold hover:bg-orange-50 text-gray-800 cursor-pointer truncate">
+            ${name}
+          </button>
+        `)
+      ];
+
+      menu.innerHTML = matches.length > 0
+        ? itemsHtml.join("")
+        : `<div class="px-3 py-2 text-xs text-gray-500">Nama ERO tidak ditemukan.</div>`;
+      menu.classList.remove("hidden");
+    }
+
+    function onSearchEroInput(val) {
+      renderEroDropdown(val);
+      const q = val.trim().toLowerCase();
+      if (!q) {
+        document.getElementById("filterStaff").value = "ALL";
+        document.getElementById("btnClearEro").classList.add("hidden");
+        renderDashboard();
+        return;
+      }
+      const exactOrFirst = STAFF_LIST.find(n => n.toLowerCase().includes(q));
+      if (exactOrFirst) {
+        document.getElementById("filterStaff").value = exactOrFirst;
+        document.getElementById("btnClearEro").classList.remove("hidden");
+      }
+      renderDashboard();
+    }
+
+    function selectEroFromSearch(name) {
+      const sel = document.getElementById("filterStaff");
+      const inp = document.getElementById("searchEroInput");
+      const clearBtn = document.getElementById("btnClearEro");
+      const menu = document.getElementById("eroDropdownMenu");
+
+      sel.value = name;
+      if (name === "ALL") {
+        inp.value = "";
+        clearBtn.classList.add("hidden");
+      } else {
+        inp.value = name;
+        clearBtn.classList.remove("hidden");
+      }
+      menu.classList.add("hidden");
+      renderDashboard();
+    }
+
+    function onSelectStaffDropdown(val) {
+      const inp = document.getElementById("searchEroInput");
+      const clearBtn = document.getElementById("btnClearEro");
+      if (val === "ALL") {
+        inp.value = "";
+        clearBtn.classList.add("hidden");
+      } else {
+        inp.value = val;
+        clearBtn.classList.remove("hidden");
+      }
+      renderDashboard();
+    }
+
+    function clearEroFilter() {
+      selectEroFromSearch("ALL");
+    }
+
+    function filterInputStaffOptions(query) {
+      const q = (query || "").trim().toLowerCase();
+      const sel = document.getElementById("inStaff");
+      const currentVal = sel.value;
+      const filtered = q ? STAFF_LIST.filter(n => n.toLowerCase().includes(q)) : STAFF_LIST;
+      const listToShow = filtered.length > 0 ? filtered : STAFF_LIST;
+
+      sel.innerHTML = listToShow.map(name => `<option value="${name}">${name}</option>`).join("");
+      if (listToShow.includes(currentVal)) {
+        sel.value = currentVal;
+      }
+      prefillFormFromExisting();
+    }
+
+    function onTargetSearchFilter(query) {
+      const q = (query || "").trim().toLowerCase();
+      const sel = document.getElementById("targetEroSelect");
+      const prevSelected = sel.value || activeTargetStaff;
+      const filtered = q ? STAFF_LIST.filter(n => n.toLowerCase().includes(q)) : STAFF_LIST;
+
+      updateTargetFilteredCountLabel(filtered.length);
+
+      if (filtered.length === 0) {
+        sel.innerHTML = `<option value="">-- Tidak ada ERO cocok --</option>`;
+        document.getElementById("activeTargetEroLabel").textContent = "Tidak ditemukan";
+        return;
+      }
+
+      sel.innerHTML = filtered.map(name => `<option value="${name}">${name}</option>`).join("");
+      if (filtered.includes(prevSelected)) {
+        sel.value = prevSelected;
+      } else {
+        sel.value = filtered[0];
+      }
+      activeTargetStaff = sel.value;
+      populateTargetForm();
+    }
+
+    function onTargetEroChange(val) {
+      if (!val) return;
+      activeTargetStaff = val;
+      populateTargetForm();
+    }
+
+    function resetTargetEroFilter() {
+      document.getElementById("targetFilterSearchInput").value = "";
+      const sel = document.getElementById("targetEroSelect");
+      const current = activeTargetStaff || STAFF_LIST[0];
+      sel.innerHTML = STAFF_LIST.map(name => `<option value="${name}">${name}</option>`).join("");
+      sel.value = STAFF_LIST.includes(current) ? current : STAFF_LIST[0];
+      activeTargetStaff = sel.value;
+      updateTargetFilteredCountLabel(STAFF_LIST.length);
+      populateTargetForm();
+    }
+
+    function updateTargetFilteredCountLabel(count) {
+      const el = document.getElementById("targetFilteredCountText");
+      if (el) el.textContent = `Menampilkan ${count} dari ${STAFF_LIST.length} Nama ERO`;
+    }
+
+    function loadLocalState() {
+      const params = new URLSearchParams(window.location.search);
+      const paramApi = params.get("api");
+      if (paramApi && paramApi.startsWith("https://script.google.com/")) {
+        apiUrl = paramApi.trim();
+        localStorage.setItem(STORAGE_KEYS.API_URL, apiUrl);
+      } else {
+        apiUrl = localStorage.getItem(STORAGE_KEYS.API_URL) || "";
+      }
+
+      try {
+        const savedReports = localStorage.getItem(STORAGE_KEYS.REPORTS);
+        if (savedReports) {
+          const parsed = JSON.parse(savedReports);
+          if (Array.isArray(parsed)) reports = deduplicateReportsList(parsed.map(normalizeReportRecord));
+        }
+
+        targetsByStaff = createEmptyStaffTargetsMap();
+        const savedTargetsByStaff = localStorage.getItem(STORAGE_KEYS.TARGETS_BY_STAFF);
+        if (savedTargetsByStaff) {
+          const parsedMap = JSON.parse(savedTargetsByStaff);
+          if (parsedMap && typeof parsedMap === "object") {
+            STAFF_LIST.forEach(name => {
+              const foundKey = Object.keys(parsedMap).find(k => k.trim().toLowerCase() === name.trim().toLowerCase());
+              if (foundKey) {
+                targetsByStaff[name] = normalizeSingleTarget(parsedMap[foundKey]);
+              }
+            });
+          }
+        }
+
+        const savedQueue = localStorage.getItem(STORAGE_KEYS.QUEUE);
+        if (savedQueue) {
+          const parsedQ = JSON.parse(savedQueue);
+          if (Array.isArray(parsedQ)) offlineQueue = parsedQ.map(normalizeReportRecord);
+        }
+
+        const lastSync = localStorage.getItem(STORAGE_KEYS.LAST_SYNC);
+        if (lastSync) {
+          document.getElementById("lastSyncLabel").textContent = `Terakhir sync: ${lastSync}`;
+        }
+      } catch (e) {
+        console.error("Local cache read error:", e);
+      }
+
+      updateConnectionUI(false);
+      updateQueueBadge();
+    }
+
+    function persistLocalState() {
+      localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(reports));
+      localStorage.setItem(STORAGE_KEYS.TARGETS_BY_STAFF, JSON.stringify(targetsByStaff));
+      localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(offlineQueue));
+      updateQueueBadge();
+    }
+
+    function updateConnectionUI(connected, customText) {
+      isConnected = connected;
+      const badge = document.getElementById("connBadge");
+      const dot = document.getElementById("connDot");
+      const text = document.getElementById("connText");
+
+      if (connected) {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        text.textContent = customText || "Terhubung ke Google Sheets";
+      } else if (apiUrl) {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-200 border border-red-400/40";
+        dot.className = "w-2 h-2 rounded-full bg-red-400";
+        text.textContent = customText || "Mode Offline / Gagal Terkoneksi";
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/30";
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        text.textContent = "Mode Offline / Belum Terkoneksi";
+      }
+    }
+
+    function updateQueueBadge() {
+      const qBadge = document.getElementById("queueBadge");
+      const qCount = document.getElementById("queueCount");
+      if (offlineQueue.length > 0) {
+        qBadge.classList.remove("hidden");
+        qCount.textContent = offlineQueue.length;
+      } else {
+        qBadge.classList.add("hidden");
+      }
+    }
+
+    async function syncAllWithCloud(notify = false) {
+      if (!apiUrl) {
+        updateConnectionUI(false);
+        if (notify) showToast("URL Google Apps Script belum dipasang. Buka Pengaturan.");
+        return false;
+      }
+
+      const syncIcon = document.getElementById("syncIcon");
+      syncIcon.classList.add("animate-spin-fast");
+
+      try {
+        if (offlineQueue.length > 0) {
+          const pushRes = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "upsertSales", items: offlineQueue })
+          });
+          const pushJson = await pushRes.json();
+          if (pushJson.status === "ok") {
+            offlineQueue = [];
+            persistLocalState();
+          }
+        }
+
+        const res = await fetch(`${apiUrl}?t=${Date.now()}`);
+        const data = await res.json();
+
+        if (data.status === "ok") {
+          if (Array.isArray(data.reports)) {
+            reports = deduplicateReportsList(data.reports.map(normalizeReportRecord));
+          }
+          if (data.targetsByStaff && typeof data.targetsByStaff === "object") {
+            const nextMap = createEmptyStaffTargetsMap();
+            STAFF_LIST.forEach(name => {
+              const foundKey = Object.keys(data.targetsByStaff).find(
+                k => k.trim().toLowerCase() === name.trim().toLowerCase()
+              );
+              if (foundKey) {
+                nextMap[name] = normalizeSingleTarget(data.targetsByStaff[foundKey]);
+              }
+            });
+            targetsByStaff = nextMap;
+          }
+          const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          localStorage.setItem(STORAGE_KEYS.LAST_SYNC, nowStr);
+          document.getElementById("lastSyncLabel").textContent = `Terakhir sync: ${nowStr}`;
+
+          persistLocalState();
+          updateConnectionUI(true, "Terhubung ke Google Sheets");
+          refreshCurrentTabUI();
+          if (notify) showToast("Data berhasil disinkronkan dengan Google Sheets!");
+          return true;
+        } else {
+          throw new Error(data.message || "Response error");
+        }
+      } catch (err) {
+        console.error("Sync failed:", err);
+        updateConnectionUI(false, "Mode Offline / Gagal Sync");
+        if (notify) showToast("Gagal terhubung ke Google Sheets. Cek koneksi / URL.");
+        return false;
+      } finally {
+        syncIcon.classList.remove("animate-spin-fast");
+      }
+    }
+
+    function switchTab(tabName) {
+      const tabs = ["dashboard", "input", "target"];
+      tabs.forEach(t => {
+        const sec = document.getElementById(`tab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        const btn = document.getElementById(`navTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (t === tabName) {
+          sec.classList.remove("hidden");
+          btn.className = "px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#111827] text-white shadow-sm transition flex items-center justify-center gap-2 cursor-pointer";
+        } else {
+          sec.classList.add("hidden");
+          btn.className = "px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 transition flex items-center justify-center gap-2 cursor-pointer";
+        }
+      });
+
+      if (tabName === "dashboard") renderDashboard();
+      if (tabName === "input") {
+        document.getElementById("inDate").value = statusCheckDate;
+        document.getElementById("statusCheckDate").value = statusCheckDate;
+        prefillFormFromExisting();
+      }
+      if (tabName === "target") {
+        const sel = document.getElementById("targetEroSelect");
+        if (sel && sel.value) activeTargetStaff = sel.value;
+        populateTargetForm();
+      }
+    }
+
+    function refreshCurrentTabUI() {
+      renderDashboard();
+      if (!document.getElementById("tabInput").classList.contains("hidden")) {
+        prefillFormFromExisting();
+      }
+      if (!document.getElementById("tabTarget").classList.contains("hidden")) {
+        populateTargetForm();
+      }
+    }
+
+    function onDateRangeChange() {
+      let sVal = document.getElementById("startDate").value;
+      let eVal = document.getElementById("endDate").value;
+      if (!sVal && !eVal) return;
+      if (!sVal) sVal = eVal;
+      if (!eVal) eVal = sVal;
+      if (sVal > eVal) {
+        const tmp = sVal;
+        sVal = eVal;
+        eVal = tmp;
+      }
+      startDate = sVal;
+      endDate = eVal;
+      document.getElementById("startDate").value = startDate;
+      document.getElementById("endDate").value = endDate;
+      renderDashboard();
+    }
+
+    function setTodayRange() {
+      const t = getTodayISO();
+      startDate = t;
+      endDate = t;
+      document.getElementById("startDate").value = startDate;
+      document.getElementById("endDate").value = endDate;
+      renderDashboard();
+    }
+
+    function setMonthRange() {
+      const ref = endDate || getTodayISO();
+      startDate = getMonthStartISO(ref);
+      endDate = getMonthEndISO(ref);
+      document.getElementById("startDate").value = startDate;
+      document.getElementById("endDate").value = endDate;
+      renderDashboard();
+    }
+
+    function onInputDateChange(val) {
+      if (!val) return;
+      statusCheckDate = val;
+      document.getElementById("statusCheckDate").value = val;
+      prefillFormFromExisting();
+    }
+
+    function onStatusCheckDateChange(val) {
+      if (!val) return;
+      statusCheckDate = val;
+      document.getElementById("inDate").value = val;
+      prefillFormFromExisting();
+    }
+
+    function setStatusFilterMode(mode) {
+      statusFilterMode = mode;
+      const modes = {
+        ALL: "btnFilterStatusAll",
+        MISSING: "btnFilterStatusMissing",
+        DONE: "btnFilterStatusDone"
+      };
+      Object.entries(modes).forEach(([mKey, btnId]) => {
+        const btn = document.getElementById(btnId);
+        if (mKey === mode) {
+          btn.className = "py-1 rounded-md bg-white text-gray-900 shadow-2xs cursor-pointer";
+        } else {
+          btn.className = "py-1 rounded-md text-gray-700 hover:bg-white/60 cursor-pointer";
+        }
+      });
+      renderStaffInputChecklist(statusCheckDate);
+    }
+
+    function getRangeReports(sDate, eDate, staffFilter = "ALL") {
+      let list = reports
+        .map(r => normalizeReportRecord(r))
+        .filter(r => r.date >= sDate && r.date <= eDate);
+      if (staffFilter && staffFilter !== "ALL") {
+        const targetLower = String(staffFilter).trim().toLowerCase();
+        list = list.filter(r => String(r.staff || "").trim().toLowerCase() === targetLower);
+      }
+      return list;
+    }
+
+    function sumMatrix(rows) {
+      const m = buildEmptyMatrixTotals();
+      rows.forEach(r => {
+        const norm = normalizeReportRecord(r);
+        INPUT_MATRIX_LIST.forEach(mx => {
+          m[`${mx.key}_qty`] += Number(norm[`${mx.key}_qty`]) || 0;
+          m[`${mx.key}_val`] += Number(norm[`${mx.key}_val`]) || 0;
+        });
+      });
+      return computeAllCategoryTotals(m);
+    }
+
+    function getRangeRunRateMeta(sDate, eDate) {
+      const ref = eDate || getTodayISO();
+      const [y, m] = ref.split("-").map(Number);
+      const totalDaysInMonth = new Date(y, m, 0).getDate();
+      const startMs = new Date(`${sDate}T00:00:00`).getTime();
+      const endMs = new Date(`${eDate}T00:00:00`).getTime();
+      const spanDays = (Number.isFinite(startMs) && Number.isFinite(endMs) && endMs >= startMs)
+        ? Math.floor((endMs - startMs) / 86400000) + 1
+        : 1;
+      const factor = totalDaysInMonth / Math.max(1, spanDays);
+      return { totalDaysInMonth, spanDays, factor };
+    }
+
+    function renderDashboard() {
+      const staffFilter = document.getElementById("filterStaff").value;
+      const meta = getRangeRunRateMeta(startDate, endDate);
+      const rangeRows = getRangeReports(startDate, endDate, staffFilter);
+      const activeSum = sumMatrix(rangeRows);
+      const activeTargets = getAggregatedTargets(staffFilter);
+
+      const rangeLabel = startDate === endDate ? startDate : `${startDate} s/d ${endDate}`;
+
+      document.getElementById("runRateSummaryBadge").textContent =
+        `Periode: ${rangeLabel} (${meta.spanDays} hr) · Est. Bln (${meta.totalDaysInMonth} hr): ${meta.factor.toFixed(2)}x`;
+      document.getElementById("kpiSectionTitle").textContent =
+        `Ringkasan 10 Matrix Utama (${rangeLabel})`;
+      document.getElementById("spotlightPeriodText").textContent = rangeLabel;
+      document.getElementById("tablePeriodText").textContent = rangeLabel;
+
+      document.getElementById("kpiCardsGrid").innerHTML = MATRIX_LIST.map(mx => {
+        const qty = activeSum[`${mx.key}_qty`] || 0;
+        const val = activeSum[`${mx.key}_val`] || 0;
+
+        const tgtVal = Number(activeTargets[`${mx.key}_val`]) || 0;
+        const tgtQty = Number(activeTargets[`${mx.key}_qty`]) || 0;
+
+        const achValPct = tgtVal > 0 ? (val / tgtVal) * 100 : (tgtQty > 0 ? (qty / tgtQty) * 100 : 0);
+        const barPct = Math.min(100, Math.max(0, achValPct));
+        const estVal = val * meta.factor;
+        const gapVal = tgtVal - val;
+
+        let arSobHtml = "";
+        if (mx.hasArSob) {
+          const { ar, sob } = calcArSob(activeSum, mx.key);
+          arSobHtml = `
+            <div class="grid grid-cols-2 gap-2 mt-2.5 bg-orange-50/80 border border-orange-200/80 rounded-xl px-2.5 py-2">
+              <div>
+                <div class="text-[10px] font-bold text-orange-900/75 uppercase">AR % (Qty / Dev Qty)</div>
+                <div class="text-sm font-black text-[#ff6900]">${formatPct(ar)}</div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold text-orange-900/75 uppercase">SOB % (Val / Dev Val)</div>
+                <div class="text-sm font-black text-[#ff6900]">${formatPct(sob)}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        const gapText = tgtVal > 0
+          ? (gapVal <= 0 ? `Surplus +Rp ${formatNumber(Math.abs(gapVal))}` : `Kurang Rp ${formatNumber(gapVal)}`)
+          : "Target Val belum diset";
+
+        const cardAccentClass = mx.isTotal
+          ? "card-box p-4 flex flex-col justify-between border-2 border-[#ff6900]/70 bg-gradient-to-br from-white to-orange-50/40"
+          : "card-box p-4 flex flex-col justify-between";
+
+        const tagClass = mx.isTotal
+          ? "px-2 py-0.5 rounded-md text-[10px] font-black bg-[#ff6900] text-white"
+          : "px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-orange-100 text-[#ff6900]";
+
+        return `
+          <div class="${cardAccentClass}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-black text-gray-800 tracking-wide">${mx.label}</span>
+                <span class="${tagClass}">${mx.tag}</span>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-2">
+                <div class="text-lg sm:text-xl font-black text-gray-900">Rp ${formatNumber(val)}</div>
+                <div class="text-xs font-extrabold text-gray-700 bg-gray-100 px-2 py-0.5 rounded-md">Qty: ${formatNumber(qty)}</div>
+              </div>
+
+              <div class="text-[11px] text-gray-500 mt-1">
+                Target Bln: Rp ${formatNumber(tgtVal)} (${formatNumber(tgtQty)} u)
+              </div>
+
+              ${arSobHtml}
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-gray-100 space-y-2">
+              <div>
+                <div class="flex justify-between text-[11px] font-bold mb-1">
+                  <span class="text-gray-500">Achv. Target Bln</span>
+                  <span class="${achValPct >= 100 ? "text-emerald-700" : "text-gray-900"}">${(tgtVal > 0 || tgtQty > 0) ? formatPct(achValPct) : "-"}</span>
+                </div>
+                <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full ${achValPct >= 100 ? "bg-emerald-600" : "bg-[#ff6900]"}" style="width: ${barPct}%"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+                <div class="bg-gray-50 border border-gray-100 rounded-lg px-2.5 py-1.5">
+                  <div class="text-gray-500 font-semibold">Est. Akhir Bln</div>
+                  <div class="font-black text-gray-900 truncate">Rp ${formatNumber(estVal)}</div>
+                </div>
+                <div class="${gapVal <= 0 && tgtVal > 0 ? "bg-emerald-50 text-emerald-800 border-emerald-100" : "bg-red-50 text-red-700 border-red-100"} border rounded-lg px-2.5 py-1.5">
+                  <div class="opacity-80 font-semibold">Gap Target</div>
+                  <div class="font-black truncate">${gapText}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const allStaffRangeRows = getRangeReports(startDate, endDate, "ALL");
+      const teamTot = sumMatrix(allStaffRangeRows);
+
+      const staffStats = STAFF_LIST.map(name => {
+        const nameLower = name.trim().toLowerCase();
+        const sRows = allStaffRangeRows.filter(r => String(r.staff || "").trim().toLowerCase() === nameLower);
+        const summed = sumMatrix(sRows);
+        const stTarget = getStaffTarget(name);
+        const pctByMatrix = {};
+
+        MATRIX_LIST.forEach(mx => {
+          if (mx.hasArSob) {
+            const { ar, sob } = calcArSob(summed, mx.key);
+            pctByMatrix[mx.key] = (ar + sob) / 2;
+          } else {
+            const staffTgtVal = Number(stTarget[`${mx.key}_val`]) || 0;
+            const staffTgtQty = Number(stTarget[`${mx.key}_qty`]) || 0;
+            if (staffTgtVal > 0) {
+              pctByMatrix[mx.key] = ((summed[`${mx.key}_val`] || 0) / staffTgtVal) * 100;
+            } else if (staffTgtQty > 0) {
+              pctByMatrix[mx.key] = ((summed[`${mx.key}_qty`] || 0) / staffTgtQty) * 100;
+            } else {
+              const teamVal = teamTot[`${mx.key}_val`] || 0;
+              pctByMatrix[mx.key] = teamVal > 0 ? ((summed[`${mx.key}_val`] || 0) / teamVal) * 100 : 0;
+            }
+          }
+        });
+
+        return { name, ...summed, pctByMatrix };
+      });
+
+      renderSpotlightCards(staffStats);
+      renderStaffSummaryTable(staffStats, teamTot);
+    }
+
+    // Menampilkan masing-masing 5 ERO TOP dan 5 ERO MOST UNDER per matrix
+    function renderSpotlightCards(staffStats) {
+      document.getElementById("spotlightGrid").innerHTML = MATRIX_LIST.map(mx => {
+        const sortedDesc = [...staffStats].sort((a, b) => (b.pctByMatrix[mx.key] || 0) - (a.pctByMatrix[mx.key] || 0));
+        const top5 = sortedDesc.slice(0, 5);
+        // 5 ERO terbawah (diurutkan dari yang paling rendah ke atas)
+        const under5 = sortedDesc.slice(-5).reverse();
+
+        const formatRowMetric = (person) => {
+          if (mx.hasArSob) {
+            const { ar, sob } = calcArSob(person, mx.key);
+            return `AR ${formatPct(ar)} · SOB ${formatPct(sob)}`;
+          }
+          return formatPct(person.pctByMatrix[mx.key]);
+        };
+
+        const topRowsHtml = top5.map((p, idx) => `
+          <div class="flex items-center justify-between gap-2 bg-emerald-50/90 border border-emerald-200/90 rounded-lg px-2.5 py-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-black shrink-0">#${idx + 1}</span>
+              <span class="text-[11px] font-extrabold text-gray-900 truncate">${p.name}</span>
+            </div>
+            <span class="text-[10px] font-black text-emerald-800 shrink-0">${formatRowMetric(p)}</span>
+          </div>
+        `).join("");
+
+        const underRowsHtml = under5.map((p, idx) => `
+          <div class="flex items-center justify-between gap-2 bg-red-50/90 border border-red-200/90 rounded-lg px-2.5 py-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="px-1.5 py-0.5 rounded bg-red-600 text-white text-[9px] font-black shrink-0">U${idx + 1}</span>
+              <span class="text-[11px] font-extrabold text-gray-900 truncate">${p.name}</span>
+            </div>
+            <span class="text-[10px] font-black text-red-700 shrink-0">${formatRowMetric(p)}</span>
+          </div>
+        `).join("");
+
+        return `
+          <div class="border border-gray-200 rounded-xl p-3.5 bg-gray-50/70 flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-gray-200/80 pb-2">
+              <span class="text-xs font-black text-gray-900 uppercase tracking-wide">${mx.label}</span>
+              <span class="text-[10px] font-extrabold text-gray-500">5 TOP · 5 UNDER</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-[10px] font-black uppercase tracking-wider text-emerald-700 px-0.5">▲ 5 ERO TOP</div>
+              <div class="space-y-1">${topRowsHtml}</div>
+            </div>
+
+            <div class="space-y-1.5 pt-1 border-t border-gray-200/70">
+              <div class="text-[10px] font-black uppercase tracking-wider text-red-700 px-0.5">▼ 5 ERO MOST UNDER</div>
+              <div class="space-y-1">${underRowsHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMatrixCellHtml(obj, mx) {
+      const qty = obj[`${mx.key}_qty`] || 0;
+      const val = obj[`${mx.key}_val`] || 0;
+
+      if (mx.hasArSob) {
+        const { ar, sob } = calcArSob(obj, mx.key);
+        return `
+          <td class="py-2 px-2 text-right whitespace-nowrap bg-orange-50/35">
+            <div class="font-extrabold text-gray-900">Rp ${formatNumber(val)}</div>
+            <div class="text-[11px] text-gray-600 font-semibold">Qty: ${formatNumber(qty)}</div>
+            <div class="text-[10px] font-black text-[#ff6900]">AR ${formatPct(ar)} · SOB ${formatPct(sob)}</div>
+          </td>
+        `;
+      }
+
+      if (mx.isTotal) {
+        return `
+          <td class="py-2 px-2 text-right whitespace-nowrap bg-orange-50/80 border-l border-orange-200">
+            <div class="font-black text-gray-900">Rp ${formatNumber(val)}</div>
+            <div class="text-[11px] text-[#ff6900] font-extrabold">Qty: ${formatNumber(qty)}</div>
+          </td>
+        `;
+      }
+
+      return `
+        <td class="py-2 px-2 text-right whitespace-nowrap">
+          <div class="font-extrabold text-gray-900">Rp ${formatNumber(val)}</div>
+          <div class="text-[11px] text-gray-500 font-semibold">Qty: ${formatNumber(qty)}</div>
+        </td>
+      `;
+    }
+
+    function getStaffSortValue(person, fieldKey) {
+      if (fieldKey === "acc_ar_pct") return calcArSob(person, "accessories").ar;
+      if (fieldKey === "acc_sob_pct") return calcArSob(person, "accessories").sob;
+      if (fieldKey === "boltech_ar_pct") return calcArSob(person, "boltech").ar;
+      if (fieldKey === "boltech_sob_pct") return calcArSob(person, "boltech").sob;
+      return Number(person[fieldKey]) || 0;
+    }
+
+    function syncSortControlsUI() {
+      const sel = document.getElementById("sortMatrixSelect");
+      const btn = document.getElementById("btnSortDirection");
+      if (sel && Array.from(sel.options).some(o => o.value === sortField)) {
+        sel.value = sortField;
+      }
+      if (btn) {
+        btn.textContent = sortDir === "asc" ? "↑ Terendah ke Tertinggi" : "↓ Tertinggi ke Terendah";
+      }
+
+      const matrixKeysForInd = ["staff", ...MATRIX_LIST.map(m => m.key)];
+      matrixKeysForInd.forEach(k => {
+        const span = document.getElementById(`sortInd_${k}`);
+        if (!span) return;
+        const isAccMetric = k === "accessories" && (sortField === "acc_ar_pct" || sortField === "acc_sob_pct");
+        const isBoltMetric = k === "boltech" && (sortField === "boltech_ar_pct" || sortField === "boltech_sob_pct");
+        const active = (k === "staff" && sortField === "staff") || sortField.startsWith(`${k}_`) || isAccMetric || isBoltMetric;
+        span.textContent = active ? (sortDir === "asc" ? "↑" : "↓") : "";
+      });
+    }
+
+    function onSortControlChange() {
+      const sel = document.getElementById("sortMatrixSelect");
+      if (sel && sel.value) {
+        sortField = sel.value;
+        renderDashboard();
+      }
+    }
+
+    function quickSortMetric(metricKey) {
+      if (sortField === metricKey) {
+        sortDir = sortDir === "desc" ? "asc" : "desc";
+      } else {
+        sortField = metricKey;
+        sortDir = "desc";
+      }
+      renderDashboard();
+    }
+
+    function toggleSortDirection() {
+      sortDir = sortDir === "desc" ? "asc" : "desc";
+      renderDashboard();
+    }
+
+    function sortTableByColumn(fieldKey) {
+      if (sortField === fieldKey) {
+        sortDir = sortDir === "desc" ? "asc" : "desc";
+      } else {
+        sortField = fieldKey;
+        sortDir = fieldKey === "staff" ? "asc" : "desc";
+      }
+      renderDashboard();
+    }
+
+    function renderStaffSummaryTable(staffStats, total) {
+      syncSortControlsUI();
+
+      const sorted = [...staffStats].sort((a, b) => {
+        let cmp = 0;
+        if (sortField === "staff") {
+          cmp = String(a.name).localeCompare(String(b.name), "id");
+        } else {
+          const valA = getStaffSortValue(a, sortField);
+          const valB = getStaffSortValue(b, sortField);
+          cmp = valA - valB;
+        }
+        if (cmp === 0) {
+          cmp = String(a.name).localeCompare(String(b.name), "id");
+        }
+        return sortDir === "asc" ? cmp : -cmp;
+      });
+
+      document.getElementById("staffSummaryBody").innerHTML = sorted.map((s) => {
+        return `
+          <tr class="hover:bg-gray-50 transition">
+            <td class="py-2 px-3 font-extrabold text-gray-900 sticky left-0 bg-white z-10 border-r border-gray-100 whitespace-nowrap">${s.name}</td>
+            ${MATRIX_LIST.map(mx => renderMatrixCellHtml(s, mx)).join("")}
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("staffSummaryFoot").innerHTML = `
+        <tr>
+          <td class="py-2.5 px-3 text-gray-900 sticky left-0 bg-gray-100 z-10">TOTAL TANGKAB</td>
+          ${MATRIX_LIST.map(mx => renderMatrixCellHtml(total, mx)).join("")}
+        </tr>
+      `;
+    }
+
+    function makeReportKey(date, staff) {
+      return `${normalizeClientDate(date)}__${String(staff || "").trim().toLowerCase()}`;
+    }
+
+    function deduplicateReportsList(list) {
+      const map = new Map();
+      (Array.isArray(list) ? list : []).forEach(raw => {
+        const norm = normalizeReportRecord(raw);
+        if (!norm.date || !norm.staff) return;
+        const key = makeReportKey(norm.date, norm.staff);
+        map.set(key, norm);
+      });
+      return Array.from(map.values());
+    }
+
+    function getExistingReportRecord(staff, date) {
+      const cleanDate = normalizeClientDate(date);
+      const targetKey = makeReportKey(cleanDate, staff);
+      const deduped = deduplicateReportsList(reports);
+      return deduped.find(r => makeReportKey(r.date, r.staff) === targetKey) || null;
+    }
+
+    function updateEntryModeBadge(existing, date, staff) {
+      const badge = document.getElementById("entryModeBadge");
+      const quickPicker = document.getElementById("quickEditDatePicker");
+      if (quickPicker && date) quickPicker.value = date;
+      if (!badge) return;
+      if (existing) {
+        badge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-900 border border-amber-300";
+        badge.textContent = `✏️ MODE EDIT · ${date} (${staff || "ERO"})`;
+      } else {
+        badge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-900 border border-emerald-200";
+        badge.textContent = `➕ INPUT BARU · ${date || "-"}`;
+      }
+    }
+
+    function applyQuickEditDate(val) {
+      if (!val) return;
+      onInputDateChange(val);
+      const existing = getExistingReportRecord(document.getElementById("inStaff").value, val);
+      if (!existing) {
+        const dayItems = deduplicateReportsList(reports).filter(r => r.date === val);
+        if (dayItems.length > 0) {
+          const matchedStaff = STAFF_LIST.find(
+            n => n.trim().toLowerCase() === String(dayItems[0].staff || "").trim().toLowerCase()
+          );
+          if (matchedStaff) {
+            const sel = document.getElementById("inStaff");
+            if (!Array.from(sel.options).some(o => o.value === matchedStaff)) {
+              document.getElementById("inputStaffSearch").value = "";
+              filterInputStaffOptions("");
+            }
+            sel.value = matchedStaff;
+            prefillFormFromExisting();
+            showToast(`Memuat data ${matchedStaff} pada tanggal ${val} untuk diedit.`);
+          }
+        }
+      }
+    }
+
+    function focusEditBySelectedDate() {
+      const picker = document.getElementById("quickEditDatePicker");
+      const chosenDate = (picker && picker.value) || document.getElementById("inDate").value || statusCheckDate;
+      if (!chosenDate) return;
+      onInputDateChange(chosenDate);
+      const existing = getExistingReportRecord(document.getElementById("inStaff").value, chosenDate);
+      if (existing) {
+        document.getElementById("salesInputForm").scrollIntoView({ behavior: "smooth" });
+        showToast(`Siap edit data ${document.getElementById("inStaff").value} tanggal ${chosenDate}.`);
+      } else {
+        const dayItems = deduplicateReportsList(reports).filter(r => r.date === chosenDate);
+        if (dayItems.length > 0) {
+          const matchedStaff = STAFF_LIST.find(
+            n => n.trim().toLowerCase() === String(dayItems[0].staff || "").trim().toLowerCase()
+          );
+          if (matchedStaff) {
+            quickSelectStaffForDate(matchedStaff, chosenDate);
+            return;
+          }
+        }
+        showToast(`Belum ada data tersimpan pada tanggal ${chosenDate} untuk ERO ini.`);
+      }
+    }
+
+    function getSelectedSaveMode() {
+      const addRadio = document.getElementById("modeAdd");
+      return (addRadio && addRadio.checked) ? "add" : "replace";
+    }
+
+    function onSaveModeChange() {
+      const staff = document.getElementById("inStaff").value;
+      const date = document.getElementById("inDate").value || statusCheckDate;
+      const existing = getExistingReportRecord(staff, date);
+      const mode = getSelectedSaveMode();
+      const previewBox = document.getElementById("addModePreviewBox");
+
+      if (!existing) {
+        if (previewBox) previewBox.classList.add("hidden");
+        return;
+      }
+
+      if (mode === "add") {
+        clearSalesInputFields();
+        if (previewBox) {
+          previewBox.classList.remove("hidden");
+          previewBox.textContent = `Mode Tambah aktif: isi hanya data yang lupa diinput (misal 1 Device / Accessories). Saat disimpan, akan ditambahkan ke saldo lama (${formatNumber(existing.all_category_qty)}u / Rp ${formatNumber(existing.all_category_val)}).`;
+        }
+      } else {
+        INPUT_MATRIX_LIST.forEach(mx => {
+          const q = Number(existing[`${mx.key}_qty`]) || 0;
+          const v = Number(existing[`${mx.key}_val`]) || 0;
+          document.getElementById(`in_${mx.key}_qty`).value = q ? q.toLocaleString("id-ID") : "";
+          document.getElementById(`in_${mx.key}_val`).value = v ? v.toLocaleString("id-ID") : "";
+        });
+        updateInputAllCategoryPreview();
+        if (previewBox) previewBox.classList.add("hidden");
+      }
+    }
+
+    function resetToFreshDraft() {
+      const modeReplace = document.getElementById("modeReplace");
+      if (modeReplace) modeReplace.checked = true;
+      const previewBox = document.getElementById("addModePreviewBox");
+      if (previewBox) previewBox.classList.add("hidden");
+      clearSalesInputFields();
+      showToast("Form dikosongkan.");
+    }
+
+    function prefillFormFromExisting() {
+      const staff = document.getElementById("inStaff").value;
+      const date = document.getElementById("inDate").value || statusCheckDate;
+      const existing = getExistingReportRecord(staff, date);
+      const banner = document.getElementById("existingRowBanner");
+      const modeReplace = document.getElementById("modeReplace");
+      const modeAdd = document.getElementById("modeAdd");
+
+      if (existing) {
+        banner.classList.remove("hidden");
+        const metaEl = document.getElementById("existingMetaLabel");
+        const sumEl = document.getElementById("existingAllCatSummary");
+        if (metaEl) metaEl.textContent = `${staff} (${date})`;
+        if (sumEl) sumEl.textContent = `${formatNumber(existing.all_category_qty)}u / Rp ${formatNumber(existing.all_category_val)}`;
+
+        // Default ke mode Edit / Ganti Nilai agar data lama terlihat jelas dan bisa langsung diedit
+        if (modeReplace && modeAdd && !modeAdd.checked) {
+          modeReplace.checked = true;
+        }
+
+        if (getSelectedSaveMode() === "add") {
+          onSaveModeChange();
+        } else {
+          INPUT_MATRIX_LIST.forEach(mx => {
+            const q = Number(existing[`${mx.key}_qty`]) || 0;
+            const v = Number(existing[`${mx.key}_val`]) || 0;
+            document.getElementById(`in_${mx.key}_qty`).value = q ? q.toLocaleString("id-ID") : "";
+            document.getElementById(`in_${mx.key}_val`).value = v ? v.toLocaleString("id-ID") : "";
+          });
+          const previewBox = document.getElementById("addModePreviewBox");
+          if (previewBox) previewBox.classList.add("hidden");
+        }
+      } else {
+        banner.classList.add("hidden");
+        if (modeReplace) modeReplace.checked = true;
+        const previewBox = document.getElementById("addModePreviewBox");
+        if (previewBox) previewBox.classList.add("hidden");
+        clearSalesInputFields();
+      }
+      updateEntryModeBadge(existing, date, staff);
+      updateInputAllCategoryPreview();
+      renderStaffInputChecklist(statusCheckDate);
+    }
+
+    function clearSalesInputFields() {
+      INPUT_MATRIX_LIST.forEach(mx => {
+        document.getElementById(`in_${mx.key}_qty`).value = "";
+        document.getElementById(`in_${mx.key}_val`).value = "";
+      });
+      updateInputAllCategoryPreview();
+    }
+
+    function renderStaffInputChecklist(dateStr) {
+      document.getElementById("inputStatusDateText").textContent = `Tanggal Cek: ${dateStr}`;
+      const dayItems = reports.map(normalizeReportRecord).filter(r => r.date === dateStr);
+      const doneNames = STAFF_LIST.filter(n => dayItems.some(r => String(r.staff || "").trim().toLowerCase() === n.trim().toLowerCase()));
+      const missingNames = STAFF_LIST.filter(n => !doneNames.includes(n));
+
+      document.getElementById("inputSubmittedBadge").textContent = `${doneNames.length} / ${STAFF_LIST.length} Staff`;
+
+      const summaryBox = document.getElementById("missingStaffSummaryBox");
+      if (missingNames.length === 0) {
+        summaryBox.className = "text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg p-2.5 leading-relaxed";
+        summaryBox.innerHTML = `<strong>✅ Lengkap!</strong> Semua ${STAFF_LIST.length} staf sudah input pada tanggal <strong>${dateStr}</strong>.`;
+      } else {
+        summaryBox.className = "text-xs bg-red-50 border border-red-200 text-red-800 rounded-lg p-2.5 leading-relaxed";
+        summaryBox.innerHTML = `<div class="font-black mb-1">⚠️ Belum Setor (${missingNames.length} Staf) tgl ${dateStr}:</div><div>${missingNames.join(", ")}</div>`;
+      }
+
+      const listToRender = STAFF_LIST.filter(name => {
+        const isDone = doneNames.includes(name);
+        if (statusFilterMode === "MISSING") return !isDone;
+        if (statusFilterMode === "DONE") return isDone;
+        return true;
+      });
+
+      if (listToRender.length === 0) {
+        document.getElementById("staffChecklistContainer").innerHTML =
+          `<div class="text-xs text-gray-500 text-center py-6 bg-gray-50 rounded-xl border border-gray-200">Tidak ada staf pada filter ini.</div>`;
+        return;
+      }
+
+      document.getElementById("staffChecklistContainer").innerHTML = listToRender.map(name => {
+        const found = dayItems.find(r => String(r.staff || "").trim().toLowerCase() === name.trim().toLowerCase());
+        if (!found) {
+          return `
+            <div class="p-2.5 rounded-xl border border-dashed border-red-300 bg-red-50/40 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-gray-900 truncate">${name}</div>
+                <div class="text-[11px] font-semibold text-red-600">Belum setor (${dateStr})</div>
+              </div>
+              <button type="button" onclick="quickSelectStaffForDate('${name.replace(/'/g, "\\'")}', '${dateStr}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 cursor-pointer shrink-0">
+                Isi Data
+              </button>
+            </div>
+          `;
+        }
+        return `
+          <div class="p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/60 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-black text-gray-900 truncate">✅ ${name}</div>
+              <div class="text-[11px] text-gray-600">All Cat: <strong>${formatNumber(found.all_category_qty)}u / Rp ${formatNumber(found.all_category_val)}</strong></div>
+            </div>
+            <button type="button" onclick="quickSelectStaffForDate('${name.replace(/'/g, "\\'")}', '${dateStr}')" class="text-[11px] font-bold px-2 py-0.5 rounded bg-white border border-gray-200 text-gray-700 hover:bg-gray-100 cursor-pointer shrink-0">
+              Edit
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function quickSelectStaffForDate(name, dateStr) {
+      const sel = document.getElementById("inStaff");
+      if (!Array.from(sel.options).some(o => o.value === name)) {
+        document.getElementById("inputStaffSearch").value = "";
+        filterInputStaffOptions("");
+      }
+      sel.value = name;
+      document.getElementById("inDate").value = dateStr;
+      statusCheckDate = dateStr;
+      document.getElementById("statusCheckDate").value = dateStr;
+      prefillFormFromExisting();
+      document.getElementById("salesInputForm").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function submitSalesToCloud(e) {
+      e.preventDefault();
+      const staff = String(document.getElementById("inStaff").value || "").trim();
+      const date = normalizeClientDate(document.getElementById("inDate").value);
+      if (!staff || !date) {
+        showToast("Pilih nama staf dan tanggal terlebih dahulu.");
+        return;
+      }
+
+      const existingPrev = getExistingReportRecord(staff, date);
+      const saveMode = existingPrev ? getSelectedSaveMode() : "replace";
+      const rawItem = { id: `${date}_${staff}`, date, staff };
+      INPUT_MATRIX_LIST.forEach(mx => {
+        const inputQty = parseNumberInput(document.getElementById(`in_${mx.key}_qty`).value);
+        const inputVal = parseNumberInput(document.getElementById(`in_${mx.key}_val`).value);
+        if (saveMode === "add" && existingPrev) {
+          rawItem[`${mx.key}_qty`] = (Number(existingPrev[`${mx.key}_qty`]) || 0) + inputQty;
+          rawItem[`${mx.key}_val`] = (Number(existingPrev[`${mx.key}_val`]) || 0) + inputVal;
+        } else {
+          rawItem[`${mx.key}_qty`] = inputQty;
+          rawItem[`${mx.key}_val`] = inputVal;
+        }
+      });
+      const item = computeAllCategoryTotals(rawItem);
+
+      reports = deduplicateReportsList([...reports, item]);
+
+      statusCheckDate = date;
+      document.getElementById("statusCheckDate").value = date;
+      if (date > endDate) {
+        endDate = date;
+        document.getElementById("endDate").value = endDate;
+      }
+      if (date < startDate) {
+        startDate = date;
+        document.getElementById("startDate").value = startDate;
+      }
+
+      persistLocalState();
+      renderStaffInputChecklist(date);
+      renderDashboard();
+
+      const btn = document.getElementById("btnSubmitSales");
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = "<span>⏳ Menyimpan ke Google Sheets...</span>";
+
+      if (!apiUrl) {
+        offlineQueue = deduplicateReportsList([...offlineQueue, item]);
+        persistLocalState();
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        showToast(`Tersimpan di Antrean Lokal (${staff}). Pasang URL Google Sheets untuk sync cloud.`);
+        return;
+      }
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "upsertSales", item })
+        });
+        const data = await res.json();
+        if (data.status === "ok") {
+          offlineQueue = offlineQueue.filter(q => q.id !== item.id);
+          persistLocalState();
+          updateConnectionUI(true, "Terhubung ke Google Sheets");
+          const mr = document.getElementById("modeReplace");
+          if (mr) mr.checked = true;
+          showToast(`✅ Laporan ${staff} (${date}) berhasil tersimpan di Google Sheets!`);
+          await syncAllWithCloud(false);
+        } else {
+          throw new Error(data.message || "Gagal simpan");
+        }
+      } catch (err) {
+        console.error(err);
+        offlineQueue = deduplicateReportsList([...offlineQueue, item]);
+        persistLocalState();
+        updateConnectionUI(false, "Mode Offline (Tersimpan di Antrean)");
+        showToast("⚠️ Koneksi terganggu. Data aman di Antrean Lokal & siap di-sync.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    function populateTargetForm() {
+      const selVal = document.getElementById("targetEroSelect").value;
+      const targetName = selVal || activeTargetStaff || STAFF_LIST[0];
+      activeTargetStaff = targetName;
+      document.getElementById("activeTargetEroLabel").textContent = targetName;
+
+      const st = getStaffTarget(targetName);
+      MATRIX_LIST.forEach(mx => {
+        const q = Number(st[`${mx.key}_qty`]) || 0;
+        const v = Number(st[`${mx.key}_val`]) || 0;
+        document.getElementById(`tgt_${mx.key}_qty`).value = q ? q.toLocaleString("id-ID") : "0";
+        document.getElementById(`tgt_${mx.key}_val`).value = v ? v.toLocaleString("id-ID") : "0";
+      });
+    }
+
+    function autoSumAllCategoryTarget() {
+      let sumQty = 0;
+      let sumVal = 0;
+      INPUT_MATRIX_LIST.forEach(mx => {
+        sumQty += parseNumberInput(document.getElementById(`tgt_${mx.key}_qty`).value);
+        sumVal += parseNumberInput(document.getElementById(`tgt_${mx.key}_val`).value);
+      });
+      document.getElementById("tgt_all_category_qty").value = sumQty ? sumQty.toLocaleString("id-ID") : "0";
+      document.getElementById("tgt_all_category_val").value = sumVal ? sumVal.toLocaleString("id-ID") : "0";
+      showToast("All Category Target dihitung dari 9 matrix!");
+    }
+
+    async function submitTargetsToCloud(e) {
+      e.preventDefault();
+      const staffName = String(document.getElementById("targetEroSelect").value || activeTargetStaff || "").trim();
+      if (!staffName) {
+        showToast("Pilih nama ERO terlebih dahulu.");
+        return;
+      }
+
+      const nextTarget = {};
+      MATRIX_LIST.forEach(mx => {
+        nextTarget[`${mx.key}_qty`] = parseNumberInput(document.getElementById(`tgt_${mx.key}_qty`).value);
+        nextTarget[`${mx.key}_val`] = parseNumberInput(document.getElementById(`tgt_${mx.key}_val`).value);
+      });
+
+      targetsByStaff[staffName] = normalizeSingleTarget(nextTarget);
+      persistLocalState();
+      renderDashboard();
+
+      const btn = document.getElementById("btnSaveTarget");
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = "⏳ Menyimpan Target ke Google Sheets...";
+
+      if (!apiUrl) {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+        showToast(`Target ${staffName} tersimpan secara lokal (Hubungkan Google Sheets untuk sync cloud).`);
+        return;
+      }
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "saveTargets", staff: staffName, targets: targetsByStaff[staffName] })
+        });
+        const data = await res.json();
+        if (data.status === "ok") {
+          updateConnectionUI(true, "Terhubung ke Google Sheets");
+          showToast(`✅ Target Bulanan ${staffName} berhasil disimpan ke Google Sheets!`);
+        } else {
+          throw new Error(data.message);
+        }
+      } catch (err) {
+        showToast("⚠️ Target tersimpan lokal, namun gagal sync ke Google Sheets.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    }
+
+    function openSetupModal() {
+      document.getElementById("inputApiUrl").value = apiUrl;
+      updateShareableLinkUI();
+      const modal = document.getElementById("setupModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSetupModal() {
+      const modal = document.getElementById("setupModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function updateShareableLinkUI() {
+      const box = document.getElementById("shareLinkBox");
+      const out = document.getElementById("shareableUrlOutput");
+      if (apiUrl) {
+        const baseUrl = window.location.href.split("?")[0];
+        out.value = `${baseUrl}?api=${encodeURIComponent(apiUrl)}`;
+        box.classList.remove("hidden");
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    async function saveAndTestApiUrl() {
+      const val = document.getElementById("inputApiUrl").value.trim();
+      if (!val || !val.startsWith("https://script.google.com/")) {
+        showToast("Masukkan Web App URL Google Apps Script yang valid (https://script.google.com/...).");
+        return;
+      }
+      apiUrl = val;
+      localStorage.setItem(STORAGE_KEYS.API_URL, apiUrl);
+
+      const newUrl = `${window.location.pathname}?api=${encodeURIComponent(apiUrl)}`;
+      window.history.replaceState({}, "", newUrl);
+      updateShareableLinkUI();
+
+      const btn = document.getElementById("btnTestConn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Menguji Koneksi...";
+
+      const ok = await syncAllWithCloud(true);
+      btn.disabled = false;
+      btn.textContent = "✅ Simpan & Tes Koneksi";
+      if (ok) closeSetupModal();
+    }
+
+    function disconnectApiUrl() {
+      apiUrl = "";
+      localStorage.removeItem(STORAGE_KEYS.API_URL);
+      window.history.replaceState({}, "", window.location.pathname);
+      document.getElementById("inputApiUrl").value = "";
+      updateShareableLinkUI();
+      updateConnectionUI(false);
+      showToast("Koneksi Google Sheets diputuskan.");
+    }
+
+    function copyAppsScriptCode() {
+      const code = document.getElementById("appsScriptCodeBlock").textContent;
+      copyTextSafe(code, "Kode Google Apps Script disalin! Paste ke editor Apps Script.");
+    }
+
+    function copyShareableUrl() {
+      const link = document.getElementById("shareableUrlOutput").value;
+      copyTextSafe(link, "Link Auto-Connect disalin! Siap dibagikan ke staf.");
+    }
+
+    function copyWhatsAppReport(forceMode) {
+      if (forceMode === "checkdate") {
+        const dayItems = reports.map(normalizeReportRecord).filter(r => r.date === statusCheckDate);
+        const doneNames = STAFF_LIST.filter(n => dayItems.some(r => String(r.staff || "").trim().toLowerCase() === n.trim().toLowerCase()));
+        const missingNames = STAFF_LIST.filter(n => !doneNames.includes(n));
+        const tot = sumMatrix(dayItems);
+
+        const missingText = missingNames.length > 0
+          ? `*Belum Setor (${missingNames.length}):*\n${missingNames.map(n => `- ${n}`).join("\n")}`
+          : "*Belum Setor:* Tidak ada (Lengkap 31/31)";
+
+        const lines = MATRIX_LIST.map(mx => {
+          const q = tot[`${mx.key}_qty`] || 0;
+          const v = tot[`${mx.key}_val`] || 0;
+          let extra = "";
+          if (mx.hasArSob) {
+            const { ar, sob } = calcArSob(tot, mx.key);
+            extra = ` | AR: *${formatPct(ar)}* · SOB: *${formatPct(sob)}*`;
+          }
+          return `• ${mx.label}: *${formatNumber(q)}u* / *Rp ${formatNumber(v)}*${extra}`;
+        }).join("\n");
+
+        copyTextSafe(
+          `*REKAP & STATUS INPUT — ERO CARD ERAFONE TANGKAB*\nTanggal: ${statusCheckDate}\nSudah Setor: *${doneNames.length}/${STAFF_LIST.length}*\n\n${lines}\n\n${missingText}`,
+          `Rekap tanggal ${statusCheckDate} disalin ke clipboard!`
+        );
+        return;
+      }
+
+      const staffFilter = document.getElementById("filterStaff").value;
+      const list = getRangeReports(startDate, endDate, staffFilter);
+      const tot = sumMatrix(list);
+      const rangeLabel = startDate === endDate ? startDate : `${startDate} s/d ${endDate}`;
+      const scopeLabel = staffFilter === "ALL" ? "Semua ERO (31)" : staffFilter;
+
+      const lines = MATRIX_LIST.map(mx => {
+        const q = tot[`${mx.key}_qty`] || 0;
+        const v = tot[`${mx.key}_val`] || 0;
+        let extra = "";
+        if (mx.hasArSob) {
+          const { ar, sob } = calcArSob(tot, mx.key);
+          extra = ` | AR: *${formatPct(ar)}* · SOB: *${formatPct(sob)}*`;
+        }
+        return `• ${mx.label}: *${formatNumber(q)}u* / *Rp ${formatNumber(v)}*${extra}`;
+      }).join("\n");
+
+      copyTextSafe(`*REPORT — ERO CARD ERAFONE TANGKAB*\nFilter: ${scopeLabel}\nPeriode: ${rangeLabel}\n\n${lines}`, "Laporan disalin ke clipboard!");
+    }
+
+    function exportCSV() {
+      const list = getRangeReports(startDate, endDate, "ALL");
+      const headers = [
+        "Tanggal", "Staff",
+        ...MATRIX_LIST.flatMap(m => [`${m.key}_qty`, `${m.key}_val`]),
+        "acc_ar_pct", "acc_sob_pct", "boltech_ar_pct", "boltech_sob_pct"
+      ];
+      const rows = list.map(raw => {
+        const r = normalizeReportRecord(raw);
+        const acc = calcArSob(r, "accessories");
+        const bolt = calcArSob(r, "boltech");
+        return [
+          r.date,
+          `"${r.staff}"`,
+          ...MATRIX_LIST.flatMap(m => [Number(r[`${m.key}_qty`]) || 0, Number(r[`${m.key}_val`]) || 0]),
+          acc.ar.toFixed(2),
+          acc.sob.toFixed(2),
+          bolt.ar.toFixed(2),
+          bolt.sob.toFixed(2)
+        ].join(",");
+      });
+
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", `ERO_CARD_ERAFONE_TANGKAB_${startDate}_sd_${endDate}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("File CSV berhasil diunduh!");
+    }
+
+    document.addEventListener("click", (e) => {
+      const menu = document.getElementById("eroDropdownMenu");
+      const inp = document.getElementById("searchEroInput");
+      if (menu && inp && !menu.contains(e.target) && e.target !== inp) {
+        menu.classList.add("hidden");
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      buildInputForms();
+      initStaffDropdowns();
+      document.getElementById("startDate").value = startDate;
+      document.getElementById("endDate").value = endDate;
+      document.getElementById("inDate").value = statusCheckDate;
+      document.getElementById("statusCheckDate").value = statusCheckDate;
+
+      loadLocalState();
+      populateTargetForm();
+      renderDashboard();
+      prefillFormFromExisting();
+
+      if (apiUrl) {
+        await syncAllWithCloud(false);
+      }
+    });
+
+    async function captureKpiForWhatsApp() {
+      const targetEl = document.getElementById("kpiCaptureArea");
+      const btn = document.getElementById("btnCaptureKpi");
+      if (!targetEl) return;
+
+      const origHtml = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = "<span>⏳ Capture...</span>";
+      }
+
+      try {
+        const rect = targetEl.getBoundingClientRect();
+        const width = Math.max(320, Math.round(rect.width));
+        const height = Math.max(200, Math.round(rect.height));
+
+        const clone = targetEl.cloneNode(true);
+        const titleText = document.getElementById("kpiSectionTitle")?.textContent || "Ringkasan 10 Matrix Utama";
+        const badgeText = document.getElementById("runRateSummaryBadge")?.textContent || "";
+
+        const wrapper = document.createElement("div");
+        wrapper.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+        wrapper.style.cssText = `background:#f3f4f6;padding:16px;font-family:Inter,system-ui,sans-serif;width:${width + 32}px;color:#111827;`;
+
+        const banner = document.createElement("div");
+        banner.style.cssText = "background:#111827;color:#ffffff;padding:12px 16px;border-radius:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;";
+        banner.innerHTML = `<div style="display:flex;align-items:center;gap:10px;font-weight:900;font-size:14px;"><span style="border-radius:5px;overflow:hidden;display:inline-flex;align-items:center;"><img src="data:image/png;base64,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" alt="erafone" style="height:18px;width:auto;display:block;" /></span><span>ERO CARD · ${titleText}</span></div><div style="font-size:11px;color:#fdba74;font-weight:700;">${badgeText}</div>`;
+
+        wrapper.appendChild(banner);
+        wrapper.appendChild(clone);
+
+        const totalH = height + 76;
+        const totalW = width + 32;
+        const serialized = new XMLSerializer().serializeToString(wrapper);
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${totalH}"><foreignObject width="100%" height="100%">${serialized}</foreignObject></svg>`;
+        const svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(svgBlob);
+
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = url;
+        });
+
+        const canvas = document.createElement("canvas");
+        canvas.width = totalW * 2;
+        canvas.height = totalH * 2;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(2, 2);
+        ctx.fillStyle = "#f3f4f6";
+        ctx.fillRect(0, 0, totalW, totalH);
+        ctx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+
+        const dataUrl = canvas.toDataURL("image/png");
+        const link = document.createElement("a");
+        link.download = `Ringkasan_10_Matrix_${startDate}_sd_${endDate}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        copyWhatsAppReport();
+        showToast("PNG Ringkasan 10 Matrix diunduh & teks WA disalin!");
+      } catch (err) {
+        copyWhatsAppReport();
+        showToast("Capture gambar diblokir browser; teks laporan WA sudah disalin.");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    }
+
+  </script>
+</body>
+</html>
