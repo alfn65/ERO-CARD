@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d90429" />
+  <title>ERO CARD ERAFONE TANGKAB 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #fffdf9;
+      color: #18181b;
+      margin: 0;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #fef3c7; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #991b1b; }
+
+    .hero-erafone {
+      background: linear-gradient(125deg, #b91c1c 0%, #dc2626 52%, #ef4444 100%);
+    }
+    .yellow-accent-bar {
+      background: linear-gradient(90deg, #facc15 0%, #fde047 50%, #f59e0b 100%);
+    }
+    .input-field {
+      width: 100%;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 0.75rem;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.875rem;
+      background-color: #ffffff;
+      color: #18181b;
+      transition: all 0.15s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45);
+    }
+    .card-ef {
+      background: #ffffff;
+      border: 1.5px solid #fee2e2;
+      border-radius: 1rem;
+      box-shadow: 0 6px 20px rgba(185, 28, 28, 0.06);
+    }
+    .card-ef-yellow {
+      background: #ffffff;
+      border: 1.5px solid #fde047;
+      border-radius: 1rem;
+      box-shadow: 0 6px 20px rgba(202, 138, 4, 0.08);
+    }
+    @keyframes spinFast {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-anim {
+      animation: spinFast 0.85s linear infinite;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+</head>
+<body class="antialiased pb-16">
+
+  <!-- TOP YELLOW RIBBON -->
+  <div class="yellow-accent-bar h-2 w-full"></div>
+
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-4">
+
+    <!-- ========================================================= -->
+    <!-- HEADER ERO CARD ERAFONE TANGKAB 1                         -->
+    <!-- ========================================================= -->
+    <header class="hero-erafone text-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-yellow-300 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+        <!-- LOGO ERAFONE + JUDUL -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <!-- SVG Logo Erafone (Merah - Kuning - Putih) -->
+          <div class="bg-white rounded-2xl p-2.5 sm:p-3 shadow-md border-2 border-yellow-300 shrink-0 flex items-center justify-center">
+            <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Erafone">
+              <rect width="64" height="64" rx="14" fill="#DC2626"/>
+              <path d="M13 21H42V27H20V30H39V36H20V39H43V45H13V21Z" fill="#FFFFFF"/>
+              <circle cx="48" cy="24" r="6" fill="#FACC15"/>
+              <path d="M45 33H53L49 45H42L45 33Z" fill="#FACC15"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-md bg-yellow-300 text-red-900 text-[11px] font-extrabold tracking-wider uppercase shadow-2xs">
+                ERAFONE TANGKAB 1
+              </span>
+              <span id="connBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 text-yellow-100 border border-yellow-200/40">
+                <span id="connDot" class="w-2 h-2 rounded-full bg-yellow-300"></span>
+                <span id="connText">Mode Lokal / Belum Terhubung Sheets</span>
+              </span>
+              <span id="queueBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-yellow-300 text-red-950">
+                ⏳ <span id="queueCount">0</span> Antrean Sync
+              </span>
+            </div>
+
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+              ERO CARD ERAFONE TANGKAB 1
+            </h1>
+            <p class="text-red-100 text-xs sm:text-sm mt-0.5">
+              Monitoring Performance Tim (11 Toko · 29 Staff) · Real-Time Google Sheets &amp; GitHub Ready
+            </p>
+          </div>
+        </div>
+
+        <!-- TOMBOL AKSI HEADER -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="syncAllWithCloud(true)" class="bg-yellow-300 hover:bg-yellow-400 active:scale-[0.98] text-red-950 text-xs sm:text-sm font-extrabold px-3.5 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
+            <svg id="syncIcon" class="w-4 h-4 text-red-900" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Sync Sheets</span>
+          </button>
+
+          <button onclick="openSetupModal()" class="bg-white hover:bg-yellow-50 active:scale-[0.98] text-red-700 border-2 border-yellow-300 text-xs sm:text-sm font-extrabold px-3.5 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
+            <span>⚙️ Setup Google Sheets</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- NAVIGASI 3 DASHBOARD                                      -->
+    <!-- ========================================================= -->
+    <nav class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4 mb-5 no-print">
+      <button id="navDash1" onclick="switchDashboard('dash1')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 text-white border-2 border-yellow-300 shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+        <span>1. Dashboard Performance</span>
+      </button>
+      <button id="navDash2" onclick="switchDashboard('dash2')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-red-800 border-2 border-red-200 hover:border-yellow-400 hover:bg-yellow-50/60 transition flex items-center justify-center gap-2 cursor-pointer">
+        <span>2. Input Penjualan Staff</span>
+      </button>
+      <button id="navDash3" onclick="switchDashboard('dash3')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-red-800 border-2 border-red-200 hover:border-yellow-400 hover:bg-yellow-50/60 transition flex items-center justify-center gap-2 cursor-pointer">
+        <span>3. Submit Target Staff</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- FILTER & SEARCH TOKO + STAFF (GLOBAL UNTUK DASHBOARD 1)   -->
+    <!-- ========================================================= -->
+    <div id="globalFilterBar" class="card-ef-yellow p-4 sm:p-5 mb-6 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 flex-1">
+          <!-- SEARCH BY TOKO / STAFF -->
+          <div>
+            <label for="searchTokoStaff" class="block text-[11px] font-extrabold uppercase tracking-wide text-red-800 mb-1">
+              🔍 Search Toko / Nama Staff
+            </label>
+            <input type="text" id="searchTokoStaff" placeholder="Ketik nama toko atau staff..." oninput="handleSearchInput()" class="input-field font-semibold" />
+          </div>
+
+          <!-- FILTER BY TOKO -->
+          <div>
+            <label for="filterToko" class="block text-[11px] font-extrabold uppercase tracking-wide text-red-800 mb-1">
+              🏪 Filter Toko
+            </label>
+            <select id="filterToko" onchange="onFilterTokoChange()" class="input-field font-bold cursor-pointer">
+              <option value="ALL">Semua Toko (11 Toko)</option>
+            </select>
+          </div>
+
+          <!-- FILTER BY STAFF -->
+          <div>
+            <label for="filterStaff" class="block text-[11px] font-extrabold uppercase tracking-wide text-red-800 mb-1">
+              👤 Filter Staff
+            </label>
+            <select id="filterStaff" onchange="renderDashboard1()" class="input-field font-bold cursor-pointer">
+              <option value="ALL">Semua Staff</option>
+            </select>
+          </div>
+
+          <!-- TANGGAL CUT-OFF / MTD -->
+          <div>
+            <label for="cutoffDate" class="block text-[11px] font-extrabold uppercase tracking-wide text-red-800 mb-1">
+              📅 Tanggal Cut-Off MTD
+            </label>
+            <input type="date" id="cutoffDate" onchange="onCutoffDateChange(this.value)" class="input-field font-bold cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- INFO PERIODE & TOMBOL RESET / COPY -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 shrink-0">
+          <div id="periodInfoBadge" class="bg-yellow-200/80 text-red-950 border border-yellow-400 px-3 py-2 rounded-xl text-xs font-extrabold">
+            Hari ke-13 / 31 · Sisa Hari: 18
+          </div>
+          <button onclick="resetFilters()" class="bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-extrabold px-3 py-2 rounded-xl transition cursor-pointer">
+            Reset
+          </button>
+          <button onclick="copyWhatsAppSummary()" class="bg-red-600 hover:bg-red-700 text-yellow-200 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer">
+            📋 Copy WA
+          </button>
+        </div>
+      </div>
+
+      <!-- RINGKASAN CAKUPAN FILTER AKTIF -->
+      <div id="activeScopeBanner" class="mt-3 pt-3 border-t border-yellow-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="scopeText" class="font-bold text-red-950">
+          Cakupan: Semua Toko (11) · Semua Staff (29)
+        </div>
+        <div id="lastSyncText" class="text-[11px] font-semibold text-gray-600">
+          Terakhir sync: Belum pernah
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- DASHBOARD 1: PERFORMANCE TIM (8 KATEGORI + TABEL STAFF)   -->
+    <!-- ========================================================= -->
+    <section id="dash1" class="space-y-6">
+
+      <!-- BAGIAN A: 6 KATEGORI UTAMA (DEVICE, ACCESSORIES, BOLTTECH, INDOSAT, XL, TELKOMSEL) -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base sm:text-lg font-extrabold text-red-900 flex items-center gap-2">
+            <span class="w-2 h-6 rounded-full bg-red-600 inline-block"></span>
+            <span>Performance Utama (MTD, Estimasi Akhir Bulan, % Est vs Target, Gap &amp; Target Daily)</span>
+          </h2>
+        </div>
+
+        <div id="mainCategoriesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+
+      <!-- BAGIAN B: PERFORMANCE TV & PERFORMANCE LAPTOP -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base sm:text-lg font-extrabold text-red-900 flex items-center gap-2">
+            <span class="w-2 h-6 rounded-full bg-yellow-400 border border-red-600 inline-block"></span>
+            <span>Performance TV &amp; Laptop (MTD &amp; Estimasi Sampai Akhir Bulan)</span>
+          </h2>
+        </div>
+
+        <div id="tvLaptopGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+
+      <!-- BAGIAN C: TABEL RINCIAN PER STAFF (TERFILTER TOKO / STAFF / SEARCH) -->
+      <div class="card-ef p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-600">Detail Anggota Tim</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-gray-900">
+              Rekap Performance per Staff (<span id="staffTableCount">29</span> Staff)
+            </h3>
+          </div>
+          <button onclick="exportFilteredCSV()" class="bg-yellow-300 hover:bg-yellow-400 text-red-950 text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer no-print">
+            ⬇ Download CSV Terfilter
+          </button>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-red-100">
+          <table class="w-full text-left border-collapse min-w-[1050px]">
+            <thead>
+              <tr class="bg-red-700 text-white text-[11px] uppercase tracking-wider">
+                <th class="py-3 px-3 font-extrabold sticky left-0 bg-red-700 z-10">Staff &amp; Toko</th>
+                <th class="py-3 px-3 font-extrabold text-right">Device</th>
+                <th class="py-3 px-3 font-extrabold text-right">Accessories</th>
+                <th class="py-3 px-3 font-extrabold text-center bg-red-800">Acc AR / SOB</th>
+                <th class="py-3 px-3 font-extrabold text-right">Bolttech</th>
+                <th class="py-3 px-3 font-extrabold text-center bg-red-800">Bolt AR / SOB</th>
+                <th class="py-3 px-3 font-extrabold text-right">Indosat</th>
+                <th class="py-3 px-3 font-extrabold text-right">XL</th>
+                <th class="py-3 px-3 font-extrabold text-right">Telkomsel</th>
+                <th class="py-3 px-3 font-extrabold text-right bg-yellow-400 text-red-950">TV</th>
+                <th class="py-3 px-3 font-extrabold text-right bg-yellow-400 text-red-950">Laptop</th>
+              </tr>
+            </thead>
+            <tbody id="staffDetailTbody" class="divide-y divide-red-50 text-xs">
+              <!-- Diisi via JavaScript -->
+            </tbody>
+            <tfoot id="staffDetailTfoot" class="bg-yellow-100 font-extrabold text-xs text-red-950 border-t-2 border-red-600">
+              <!-- Total Terfilter -->
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- DASHBOARD 2: INPUT PENJUALAN STAFF (QTY & VALUE)          -->
+    <!-- ========================================================= -->
+    <section id="dash2" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- FORM INPUT STAFF -->
+        <div class="lg:col-span-8 card-ef p-5 sm:p-6">
+          <div class="border-b-2 border-yellow-300 pb-3.5 mb-5">
+            <span class="px-2.5 py-0.5 rounded bg-red-600 text-yellow-200 text-[11px] font-extrabold uppercase">
+              Dashboard Kedua · Input Penjualan Staff
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-1.5">
+              Input Data Penjualan Harian / MTD (Qty &amp; Value)
+            </h2>
+            <p class="text-xs text-gray-600 mt-0.5">
+              Setiap staff mengisi penjualan miliknya sendiri. Data akan masuk ke Google Sheets dan otomatis dibaca oleh Dashboard Performance.
+            </p>
+          </div>
+
+          <form id="salesForm" onsubmit="handleSalesSubmit(event)" class="space-y-4">
+            <!-- PILIH TOKO, STAFF, TANGGAL -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 p-3.5 rounded-xl bg-yellow-50/80 border border-yellow-300">
+              <div>
+                <label for="inToko" class="block text-xs font-extrabold text-red-900 mb-1">Toko</label>
+                <select id="inToko" onchange="onInputTokoChange()" required class="input-field font-bold cursor-pointer"></select>
+              </div>
+              <div>
+                <label for="inStaff" class="block text-xs font-extrabold text-red-900 mb-1">Nama Staff</label>
+                <select id="inStaff" onchange="prefillSalesForm()" required class="input-field font-bold cursor-pointer"></select>
+              </div>
+              <div>
+                <label for="inDate" class="block text-xs font-extrabold text-red-900 mb-1">Tanggal Input</label>
+                <input type="date" id="inDate" onchange="prefillSalesForm()" required class="input-field font-bold cursor-pointer" />
+              </div>
+            </div>
+
+            <div id="existingSalesNotice" class="hidden p-3 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-bold">
+              ℹ️ Data untuk staff &amp; tanggal ini sudah ada di sistem. Menyimpan akan meng-update data tersebut (tidak ganda).
+            </div>
+
+            <!-- 1. DEVICE -->
+            <div class="p-3.5 rounded-xl bg-red-50/40 border border-red-100">
+              <div class="text-xs font-extrabold text-red-800 uppercase mb-2">1. Device (Qty &amp; Value)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Device Qty (Unit)</label>
+                  <input type="number" id="inDevQty" min="0" placeholder="0" oninput="updateFormARandSOB()" class="input-field font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Device Value (Rp)</label>
+                  <input type="text" inputmode="numeric" id="inDevVal" placeholder="0" oninput="formatRupiahInput(this); updateFormARandSOB()" class="input-field font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. ACCESSORIES + PREVIEW AR & SOB -->
+            <div class="p-3.5 rounded-xl bg-red-50/40 border border-red-100">
+              <div class="text-xs font-extrabold text-red-800 uppercase mb-2">2. Accessories (Qty &amp; Value)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Accessories Qty (Unit)</label>
+                  <input type="number" id="inAccQty" min="0" placeholder="0" oninput="updateFormARandSOB()" class="input-field font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Accessories Value (Rp)</label>
+                  <input type="text" inputmode="numeric" id="inAccVal" placeholder="0" oninput="formatRupiahInput(this); updateFormARandSOB()" class="input-field font-bold" />
+                </div>
+              </div>
+              <div class="mt-2.5 grid grid-cols-2 gap-2 text-xs">
+                <div class="bg-white border border-yellow-300 rounded-lg px-3 py-1.5 flex justify-between">
+                  <span class="font-bold text-gray-600">AR Acc (Qty Acc ÷ Qty Dev):</span>
+                  <span id="prevAccAR" class="font-extrabold text-red-700">0.0%</span>
+                </div>
+                <div class="bg-white border border-yellow-300 rounded-lg px-3 py-1.5 flex justify-between">
+                  <span class="font-bold text-gray-600">SOB Acc (Val Acc ÷ Val Dev):</span>
+                  <span id="prevAccSOB" class="font-extrabold text-red-700">0.0%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. BOLTTECH + PREVIEW AR & SOB -->
+            <div class="p-3.5 rounded-xl bg-red-50/40 border border-red-100">
+              <div class="text-xs font-extrabold text-red-800 uppercase mb-2">3. Bolttech (Qty &amp; Value)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Bolttech Qty (Unit)</label>
+                  <input type="number" id="inBoltQty" min="0" placeholder="0" oninput="updateFormARandSOB()" class="input-field font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Bolttech Value (Rp)</label>
+                  <input type="text" inputmode="numeric" id="inBoltVal" placeholder="0" oninput="formatRupiahInput(this); updateFormARandSOB()" class="input-field font-bold" />
+                </div>
+              </div>
+              <div class="mt-2.5 grid grid-cols-2 gap-2 text-xs">
+                <div class="bg-white border border-yellow-300 rounded-lg px-3 py-1.5 flex justify-between">
+                  <span class="font-bold text-gray-600">AR Bolttech (Qty Bolt ÷ Qty Dev):</span>
+                  <span id="prevBoltAR" class="font-extrabold text-red-700">0.0%</span>
+                </div>
+                <div class="bg-white border border-yellow-300 rounded-lg px-3 py-1.5 flex justify-between">
+                  <span class="font-bold text-gray-600">SOB Bolttech (Val Bolt ÷ Val Dev):</span>
+                  <span id="prevBoltSOB" class="font-extrabold text-red-700">0.0%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4, 5, 6: INDOSAT, XL, TELKOMSEL (QTY & VALUE) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="p-3 rounded-xl bg-yellow-50/50 border border-yellow-200">
+                <div class="text-xs font-extrabold text-red-800 uppercase mb-2">4. Indosat</div>
+                <div class="space-y-2">
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-600 mb-0.5">Indosat Qty</label>
+                    <input type="number" id="inIsatQty" min="0" placeholder="0" class="input-field font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-600 mb-0.5">Indosat Value (Rp)</label>
+                    <input type="text" inputmode="numeric" id="inIsatVal" placeholder="0" oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-yellow-50/50 border border-yellow-200">
+                <div class="text-xs font-extrabold text-red-800 uppercase mb-2">5. XL</div>
+                <div class="space-y-2">
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-600 mb-0.5">XL Qty</label>
+                    <input type="number" id="inXlQty" min="0" placeholder="0" class="input-field font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-600 mb-0.5">XL Value (Rp)</label>
+                    <input type="text" inputmode="numeric" id="inXlVal" placeholder="0" oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-yellow-50/50 border border-yellow-200">
+                <div class="text-xs font-extrabold text-red-800 uppercase mb-2">6. Telkomsel</div>
+                <div class="space-y-2">
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-600 mb-0.5">Telkomsel Qty</label>
+                    <input type="number" id="inTselQty" min="0" placeholder="0" class="input-field font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-600 mb-0.5">Telkomsel Value (Rp)</label>
+                    <input type="text" inputmode="numeric" id="inTselVal" placeholder="0" oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7 & 8: TV & LAPTOP (QTY & VALUE) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-red-50/40 border border-red-100">
+                <div class="text-xs font-extrabold text-red-800 uppercase mb-2">7. TV (Qty &amp; Value)</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-600 mb-1">TV Qty</label>
+                    <input type="number" id="inTvQty" min="0" placeholder="0" class="input-field font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-600 mb-1">TV Value (Rp)</label>
+                    <input type="text" inputmode="numeric" id="inTvVal" placeholder="0" oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-red-50/40 border border-red-100">
+                <div class="text-xs font-extrabold text-red-800 uppercase mb-2">8. Laptop (Qty &amp; Value)</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-600 mb-1">Laptop Qty</label>
+                    <input type="number" id="inLaptopQty" min="0" placeholder="0" class="input-field font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-600 mb-1">Laptop Value (Rp)</label>
+                    <input type="text" inputmode="numeric" id="inLaptopVal" placeholder="0" oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUBMIT -->
+            <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+              <button type="submit" id="btnSubmitSales" class="flex-1 bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-xl border-2 border-yellow-300 shadow-md transition cursor-pointer">
+                ☁️ Kirim Data Penjualan ke Google Sheets
+              </button>
+              <button type="button" onclick="clearSalesFields()" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-3.5 px-4 rounded-xl transition cursor-pointer">
+                Bersihkan
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- PANEL KANAN: LOG INPUT TERBARU -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="card-ef-yellow p-5">
+            <h3 class="text-base font-extrabold text-red-900 mb-1">Riwayat Input Tanggal Terpilih</h3>
+            <p id="inputHistoryDateLabel" class="text-xs text-gray-600 mb-3">Tanggal: -</p>
+            <div id="inputHistoryList" class="space-y-2 max-h-[520px] overflow-y-auto pr-1">
+              <!-- Diisi via JavaScript -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- DASHBOARD 3: SUBMIT TARGET STAFF                          -->
+    <!-- ========================================================= -->
+    <section id="dash3" class="hidden">
+      <div class="max-w-4xl mx-auto card-ef p-5 sm:p-7">
+        <div class="border-b-2 border-yellow-300 pb-4 mb-5">
+          <span class="px-2.5 py-0.5 rounded bg-yellow-300 text-red-950 text-[11px] font-extrabold uppercase">
+            Dashboard Ketiga · Submit Target Bulanan Staff
+          </span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-1.5">
+            Set / Submit Target Bulanan per Staff
+          </h2>
+          <p class="text-xs text-gray-600 mt-0.5">
+            Target yang di-submit oleh masing-masing staff akan tersimpan ke Google Sheets (<code>Target_Bulanan</code>) dan menjadi dasar perhitungan % Estimasi vs Target, Kekurangan vs Target, serta Target Daily di Dashboard 1.
+          </p>
+        </div>
+
+        <form id="targetForm" onsubmit="handleTargetSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-3.5 rounded-xl bg-yellow-50/80 border border-yellow-300">
+            <div>
+              <label for="tgtToko" class="block text-xs font-extrabold text-red-900 mb-1">Toko</label>
+              <select id="tgtToko" onchange="onTargetTokoChange()" required class="input-field font-bold cursor-pointer"></select>
+            </div>
+            <div>
+              <label for="tgtStaff" class="block text-xs font-extrabold text-red-900 mb-1">Nama Staff</label>
+              <select id="tgtStaff" onchange="populateTargetInputs()" required class="input-field font-bold cursor-pointer"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- TARGET DEVICE -->
+            <div class="p-3.5 rounded-xl bg-red-50/40 border border-red-100">
+              <div class="text-xs font-extrabold text-red-800 uppercase mb-2">Target Device</div>
+              <div class="space-y-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Target Device Qty (Unit)</label>
+                  <input type="number" id="tgtDevQty" min="0" required class="input-field font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Target Device Value (Rp)</label>
+                  <input type="text" inputmode="numeric" id="tgtDevVal" required oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <!-- TARGET ACCESSORIES -->
+            <div class="p-3.5 rounded-xl bg-red-50/40 border border-red-100">
+              <div class="text-xs font-extrabold text-red-800 uppercase mb-2">Target Accessories</div>
+              <div class="space-y-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Target Accessories Qty (Unit)</label>
+                  <input type="number" id="tgtAccQty" min="0" required class="input-field font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Target Accessories Value (Rp)</label>
+                  <input type="text" inputmode="numeric" id="tgtAccVal" required oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <!-- TARGET BOLTTECH -->
+            <div class="p-3.5 rounded-xl bg-red-50/40 border border-red-100">
+              <div class="text-xs font-extrabold text-red-800 uppercase mb-2">Target Bolttech</div>
+              <div class="space-y-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Target Bolttech Qty (Unit)</label>
+                  <input type="number" id="tgtBoltQty" min="0" required class="input-field font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Target Bolttech Value (Rp)</label>
+                  <input type="text" inputmode="numeric" id="tgtBoltVal" required oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <!-- TARGET INDOSAT -->
+            <div class="p-3.5 rounded-xl bg-yellow-50/50 border border-yellow-200">
+              <div class="text-xs font-extrabold text-red-800 uppercase mb-2">Target Indosat</div>
+              <div class="space-y-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Target Indosat Qty (Unit)</label>
+                  <input type="number" id="tgtIsatQty" min="0" required class="input-field font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Target Indosat Value (Rp)</label>
+                  <input type="text" inputmode="numeric" id="tgtIsatVal" required oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <!-- TARGET XL -->
+            <div class="p-3.5 rounded-xl bg-yellow-50/50 border border-yellow-200">
+              <div class="text-xs font-extrabold text-red-800 uppercase mb-2">Target XL</div>
+              <div class="space-y-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Target XL Qty (Unit)</label>
+                  <input type="number" id="tgtXlQty" min="0" required class="input-field font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Target XL Value (Rp)</label>
+                  <input type="text" inputmode="numeric" id="tgtXlVal" required oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <!-- TARGET TELKOMSEL -->
+            <div class="p-3.5 rounded-xl bg-yellow-50/50 border border-yellow-200">
+              <div class="text-xs font-extrabold text-red-800 uppercase mb-2">Target Telkomsel</div>
+              <div class="space-y-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Target Telkomsel Qty (Unit)</label>
+                  <input type="number" id="tgtTselQty" min="0" required class="input-field font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-1">Target Telkomsel Value (Rp)</label>
+                  <input type="text" inputmode="numeric" id="tgtTselVal" required oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TARGET OPSIONAL TV & LAPTOP -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+              <div class="text-xs font-extrabold text-gray-800 uppercase mb-2">Target TV (Opsional / Estimasi)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-0.5">TV Qty</label>
+                  <input type="number" id="tgtTvQty" min="0" class="input-field font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-0.5">TV Value (Rp)</label>
+                  <input type="text" inputmode="numeric" id="tgtTvVal" oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+              <div class="text-xs font-extrabold text-gray-800 uppercase mb-2">Target Laptop (Opsional / Estimasi)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-0.5">Laptop Qty</label>
+                  <input type="number" id="tgtLaptopQty" min="0" class="input-field font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-600 mb-0.5">Laptop Value (Rp)</label>
+                  <input type="text" inputmode="numeric" id="tgtLaptopVal" oninput="formatRupiahInput(this)" class="input-field font-bold" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button type="submit" id="btnSubmitTarget" class="w-full sm:w-auto bg-red-600 hover:bg-red-700 active:scale-[0.99] text-yellow-200 font-extrabold py-3.5 px-6 rounded-xl border-2 border-yellow-300 shadow-md transition cursor-pointer">
+              🎯 Simpan Target Staff &amp; Sync Google Sheets
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL SETUP GOOGLE SHEETS & APPS SCRIPT                   -->
+  <!-- ========================================================= -->
+  <div id="setupModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border-2 border-yellow-300">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-600">Koneksi Database Google Sheets</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-gray-900">Pengaturan Web App URL &amp; Kode Apps Script</h3>
+        </div>
+        <button onclick="closeSetupModal()" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-100 text-red-700 font-extrabold cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-yellow-50 border border-yellow-300 space-y-2.5">
+          <label class="block text-xs font-extrabold text-red-950 uppercase">1. Tempel Google Apps Script Web App URL</label>
+          <input type="url" id="inputGasUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="input-field font-mono text-xs" />
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="saveAndTestGasUrl()" id="btnTestGas" class="bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold px-4 py-2 rounded-xl cursor-pointer">
+              ✅ Simpan &amp; Tes Koneksi
+            </button>
+            <button type="button" onclick="clearGasUrl()" class="bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 text-xs font-bold px-3 py-2 rounded-xl cursor-pointer">
+              Hapus URL
+            </button>
+          </div>
+          <div id="shareLinkBox" class="hidden pt-2 border-t border-yellow-300/80 space-y-1">
+            <div class="text-xs font-extrabold text-red-900">🔗 Link Auto-Connect (Bagikan ke Tim via WA):</div>
+            <div class="flex gap-2">
+              <input type="text" id="shareLinkField" readonly class="input-field font-mono text-[11px] bg-white" />
+              <button type="button" onclick="copyShareLink()" class="shrink-0 bg-red-700 text-yellow-200 text-xs font-extrabold px-3 rounded-xl cursor-pointer">
+                Copy Link
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-red-50/50 border border-red-100 text-xs space-y-1 text-gray-700">
+          <div class="font-extrabold text-red-900 mb-1">2. Cara Pasang di Google Sheets:</div>
+          <p>1) Buat Spreadsheet baru &rarr; <b>Extensions &gt; Apps Script</b>.</p>
+          <p>2) Paste kode di bawah, klik <b>Save</b> &rarr; <b>Deploy &gt; New deployment &gt; Web app</b> (<i>Execute as: Me</i>, <i>Who has access: Anyone</i>).</p>
+          <p>3) Copy URL hasil deploy ke kolom nomor 1 di atas.</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-gray-900">3. Kode Google Apps Script</span>
+            <button type="button" onclick="copyGasScript()" class="bg-red-600 hover:bg-red-700 text-yellow-200 text-xs font-extrabold px-3 py-1.5 rounded-lg cursor-pointer">
+              📋 Copy Kode Apps Script
+            </button>
+          </div>
+          <pre id="gasScriptCode" class="bg-zinc-900 text-yellow-200 p-3.5 rounded-xl text-[11px] font-mono overflow-x-auto max-h-60 leading-relaxed select-all">// ============================================================================
+// GOOGLE APPS SCRIPT - ERO CARD ERAFONE TANGKAB 1
+// Sheet otomatis dibuat: "Sales_Log" & "Target_Bulanan"
+// ============================================================================
+
+const SALES_SHEET_NAME = 'Sales_Log';
+const TARGET_SHEET_NAME = 'Target_Bulanan';
+
+function ensureSheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  let salesSheet = ss.getSheetByName(SALES_SHEET_NAME);
+  if (!salesSheet) {
+    salesSheet = ss.insertSheet(SALES_SHEET_NAME);
+    salesSheet.appendRow([
+      'ID_Unik', 'Tanggal', 'Toko', 'Staff',
+      'Dev_Qty', 'Dev_Val',
+      'Acc_Qty', 'Acc_Val',
+      'Bolt_Qty', 'Bolt_Val',
+      'Isat_Qty', 'Isat_Val',
+      'XL_Qty', 'XL_Val',
+      'Tsel_Qty', 'Tsel_Val',
+      'TV_Qty', 'TV_Val',
+      'Laptop_Qty', 'Laptop_Val',
+      'Updated_At'
+    ]);
+    salesSheet.getRange(1, 1, 1, 21).setFontWeight('bold').setBackground('#B91C1C').setFontColor('#FFFFFF');
+    salesSheet.setFrozenRows(1);
+  }
+
+  let targetSheet = ss.getSheetByName(TARGET_SHEET_NAME);
+  if (!targetSheet) {
+    targetSheet = ss.insertSheet(TARGET_SHEET_NAME);
+    targetSheet.appendRow([
+      'ID_Target', 'Toko', 'Staff',
+      'Tgt_Dev_Qty', 'Tgt_Dev_Val',
+      'Tgt_Acc_Qty', 'Tgt_Acc_Val',
+      'Tgt_Bolt_Qty', 'Tgt_Bolt_Val',
+      'Tgt_Isat_Qty', 'Tgt_Isat_Val',
+      'Tgt_XL_Qty', 'Tgt_XL_Val',
+      'Tgt_Tsel_Qty', 'Tgt_Tsel_Val',
+      'Tgt_TV_Qty', 'Tgt_TV_Val',
+      'Tgt_Laptop_Qty', 'Tgt_Laptop_Val',
+      'Updated_At'
+    ]);
+    targetSheet.getRange(1, 1, 1, 20).setFontWeight('bold').setBackground('#CA8A04').setFontColor('#FFFFFF');
+    targetSheet.setFrozenRows(1);
+  }
+
+  return { salesSheet, targetSheet };
+}
+
+function doGet(e) {
+  try {
+    const { salesSheet, targetSheet } = ensureSheets();
+    const sRows = salesSheet.getDataRange().getValues();
+    const reports = [];
+
+    for (let i = 1; i < sRows.length; i++) {
+      const r = sRows[i];
+      if (!r[1] || !r[3]) continue;
+      let dStr = r[1];
+      if (dStr instanceof Date) {
+        dStr = Utilities.formatDate(dStr, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+      } else {
+        dStr = String(dStr).slice(0, 10);
+      }
+      reports.push({
+        id: String(r[0]),
+        date: dStr,
+        toko: String(r[2]),
+        staff: String(r[3]),
+        devQty: Number(r[4]) || 0,
+        devVal: Number(r[5]) || 0,
+        accQty: Number(r[6]) || 0,
+        accVal: Number(r[7]) || 0,
+        boltQty: Number(r[8]) || 0,
+        boltVal: Number(r[9]) || 0,
+        isatQty: Number(r[10]) || 0,
+        isatVal: Number(r[11]) || 0,
+        xlQty: Number(r[12]) || 0,
+        xlVal: Number(r[13]) || 0,
+        tselQty: Number(r[14]) || 0,
+        tselVal: Number(r[15]) || 0,
+        tvQty: Number(r[16]) || 0,
+        tvVal: Number(r[17]) || 0,
+        laptopQty: Number(r[18]) || 0,
+        laptopVal: Number(r[19]) || 0
+      });
+    }
+
+    const tRows = targetSheet.getDataRange().getValues();
+    const targets = {};
+    for (let j = 1; j < tRows.length; j++) {
+      const tr = tRows[j];
+      const staffName = String(tr[2] || '').trim();
+      if (!staffName) continue;
+      targets[staffName] = {
+        toko: String(tr[1] || ''),
+        staff: staffName,
+        devQty: Number(tr[3]) || 0,
+        devVal: Number(tr[4]) || 0,
+        accQty: Number(tr[5]) || 0,
+        accVal: Number(tr[6]) || 0,
+        boltQty: Number(tr[7]) || 0,
+        boltVal: Number(tr[8]) || 0,
+        isatQty: Number(tr[9]) || 0,
+        isatVal: Number(tr[10]) || 0,
+        xlQty: Number(tr[11]) || 0,
+        xlVal: Number(tr[12]) || 0,
+        tselQty: Number(tr[13]) || 0,
+        tselVal: Number(tr[14]) || 0,
+        tvQty: Number(tr[15]) || 0,
+        tvVal: Number(tr[16]) || 0,
+        laptopQty: Number(tr[17]) || 0,
+        laptopVal: Number(tr[18]) || 0
+      };
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok', reports, targets }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  try {
+    const { salesSheet, targetSheet } = ensureSheets();
+    const payload = JSON.parse(e.postData.contents);
+    const nowStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');
+
+    if (payload.action === 'upsertSales') {
+      const items = Array.isArray(payload.items) ? payload.items : [payload.item];
+      const existing = salesSheet.getDataRange().getValues();
+
+      items.forEach(it => {
+        const uid = String(it.id || (it.date + '_' + it.staff));
+        const rowVals = [
+          uid, it.date, it.toko, it.staff,
+          Number(it.devQty) || 0, Number(it.devVal) || 0,
+          Number(it.accQty) || 0, Number(it.accVal) || 0,
+          Number(it.boltQty) || 0, Number(it.boltVal) || 0,
+          Number(it.isatQty) || 0, Number(it.isatVal) || 0,
+          Number(it.xlQty) || 0, Number(it.xlVal) || 0,
+          Number(it.tselQty) || 0, Number(it.tselVal) || 0,
+          Number(it.tvQty) || 0, Number(it.tvVal) || 0,
+          Number(it.laptopQty) || 0, Number(it.laptopVal) || 0,
+          nowStr
+        ];
+
+        let rowIdx = -1;
+        for (let i = 1; i < existing.length; i++) {
+          if (String(existing[i][0]) === uid) {
+            rowIdx = i + 1;
+            break;
+          }
+        }
+        if (rowIdx > 0) {
+          salesSheet.getRange(rowIdx, 1, 1, rowVals.length).setValues([rowVals]);
+        } else {
+          salesSheet.appendRow(rowVals);
+          existing.push(rowVals);
+        }
+      });
+
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'ok', message: 'Sales saved' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (payload.action === 'upsertTarget') {
+      const t = payload.target;
+      const tid = 'TGT_' + String(t.staff).trim();
+      const existingT = targetSheet.getDataRange().getValues();
+      const rowVals = [
+        tid, t.toko, t.staff,
+        Number(t.devQty) || 0, Number(t.devVal) || 0,
+        Number(t.accQty) || 0, Number(t.accVal) || 0,
+        Number(t.boltQty) || 0, Number(t.boltVal) || 0,
+        Number(t.isatQty) || 0, Number(t.isatVal) || 0,
+        Number(t.xlQty) || 0, Number(t.xlVal) || 0,
+        Number(t.tselQty) || 0, Number(t.tselVal) || 0,
+        Number(t.tvQty) || 0, Number(t.tvVal) || 0,
+        Number(t.laptopQty) || 0, Number(t.laptopVal) || 0,
+        nowStr
+      ];
+
+      let foundIdx = -1;
+      for (let i = 1; i < existingT.length; i++) {
+        if (String(existingT[i][0]) === tid || String(existingT[i][2]).trim() === String(t.staff).trim()) {
+          foundIdx = i + 1;
+          break;
+        }
+      }
+      if (foundIdx > 0) {
+        targetSheet.getRange(foundIdx, 1, 1, rowVals.length).setValues([rowVals]);
+      } else {
+        targetSheet.appendRow(rowVals);
+      }
+
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'ok', message: 'Target saved' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: 'Unknown action' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-red-700 text-yellow-200 border-2 border-yellow-300 text-xs sm:text-sm font-extrabold px-5 py-3 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-200 z-50">
+    Pesan
+  </div>
+
+  <script>
+    // ============================================================================
+    // MASTER DATA TOKO & STAFF AREA TANGKAB 1
+    // ============================================================================
+    const STORE_STAFF_MAP = {
+      'ERAFONE & MORE EASTVARA MALL': [
+        'Alvin Adrian',
+        'Eli Saputra',
+        'Intan Sukmawati'
+      ],
+      'ERAFONE & MORE SERPONG': [
+        'Ahmad Supandi',
+        'Risma Resty Haryadi'
+      ],
+      'ERAFONE 1 SUPERMALL KARAWACI': [
+        'Anandita Kurniawan',
+        'Fanita Febriyanti',
+        'Raden Alfi Maysya Ferdinand',
+        'Saiful Ikhlas'
+      ],
+      'ERAFONE CIHUNI GADING SERPONG': [
+        'Della Gustina',
+        'M Thoriq Annawawi'
+      ],
+      'ERAFONE MB DASANA INDAH': [
+        'Ahmad Fathul Fajri',
+        'Perdi Setiawan'
+      ],
+      'ERAFONE MB LEGOK': [
+        'Muhammad Ruhyana',
+        'Roby Ekin Pindonta Tarigan'
+      ],
+      'ERAFONE MB SERPONG GARDEN CISAUK': [
+        'Abram George Stephen Pakpahan',
+        'Naufal Ibrahim'
+      ],
+      'ERAFONE RUKO BERINGIN': [
+        'Nita Marlina',
+        'Wahyudi'
+      ],
+      'ERAFONE RUKO BOROBUDUR': [
+        'AGUNG KURNIAWAN',
+        'Renaldi'
+      ],
+      'MEGASTORE SUMMARECON MALL SERPONG': [
+        'Ahmad Fadli',
+        'Amanda Rizky Ardaniswari',
+        'Kristina Sindi Nurfatika',
+        'Rani Aptarina',
+        'Rizky Maulana Salam'
+      ],
+      'MEGASTORE SUPERMAL KARAWACI': [
+        'Intan Purnama Sari',
+        'Juwono',
+        'Nadia Fitriani',
+        'Rostini',
+        'Septian Mulya Putra'
+      ]
+    };
+
+    const ALL_STAFF_RECORDS = [];
+    Object.entries(STORE_STAFF_MAP).forEach(([toko, staffs]) => {
+      staffs.forEach(staff => {
+        ALL_STAFF_RECORDS.push({ toko, staff });
+      });
+    });
+
+    function getTokoByStaff(staffName) {
+      const rec = ALL_STAFF_RECORDS.find(x => x.staff === staffName);
+      return rec ? rec.toko : Object.keys(STORE_STAFF_MAP)[0];
+    }
+
+    // ============================================================================
+    // STORAGE & STATE
+    // ============================================================================
+    const KEYS = {
+      GAS_URL: 'ero_tangkab1_gas_url_v1',
+      REPORTS: 'ero_tangkab1_reports_v1',
+      TARGETS: 'ero_tangkab1_targets_v1',
+      QUEUE: 'ero_tangkab1_queue_v1',
+      LAST_SYNC: 'ero_tangkab1_last_sync_v1'
+    };
+
+    function createDefaultStaffTarget(toko, staff) {
+      return {
+        toko,
+        staff,
+        devQty: 45,
+        devVal: 135000000,
+        accQty: 20,
+        accVal: 10000000,
+        boltQty: 15,
+        boltVal: 7500000,
+        isatQty: 25,
+        isatVal: 2500000,
+        xlQty: 25,
+        xlVal: 2500000,
+        tselQty: 25,
+        tselVal: 2500000,
+        tvQty: 5,
+        tvVal: 15000000,
+        laptopQty: 4,
+        laptopVal: 24000000
+      };
+    }
+
+    let gasUrl = '';
+    let isCloudConnected = false;
+    let reports = [];
+    let staffTargets = {};
+    let offlineQueue = [];
+    let cutoffDate = getTodayISO();
+
+    function getTodayISO() {
+      const now = new Date();
+      const tzOffset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - tzOffset).toISOString().split('T')[0];
+    }
+
+    function initDefaultTargets() {
+      ALL_STAFF_RECORDS.forEach(({ toko, staff }) => {
+        if (!staffTargets[staff]) {
+          staffTargets[staff] = createDefaultStaffTarget(toko, staff);
+        }
+      });
+    }
+
+    function loadStorage() {
+      const params = new URLSearchParams(window.location.search);
+      const urlParam = params.get('api');
+      if (urlParam && urlParam.startsWith('https://script.google.com/')) {
+        gasUrl = urlParam.trim();
+        localStorage.setItem(KEYS.GAS_URL, gasUrl);
+      } else {
+        gasUrl = localStorage.getItem(KEYS.GAS_URL) || '';
+      }
+
+      try {
+        const r = localStorage.getItem(KEYS.REPORTS);
+        if (r) reports = JSON.parse(r);
+
+        const t = localStorage.getItem(KEYS.TARGETS);
+        if (t) staffTargets = JSON.parse(t);
+
+        const q = localStorage.getItem(KEYS.QUEUE);
+        if (q) offlineQueue = JSON.parse(q);
+
+        const ls = localStorage.getItem(KEYS.LAST_SYNC);
+        if (ls) document.getElementById('lastSyncText').textContent = `Terakhir sync: ${ls}`;
+      } catch (e) {
+        console.error(e);
+      }
+
+      initDefaultTargets();
+      updateQueueBadge();
+      updateConnStatus(false);
+    }
+
+    function saveStorage() {
+      localStorage.setItem(KEYS.REPORTS, JSON.stringify(reports));
+      localStorage.setItem(KEYS.TARGETS, JSON.stringify(staffTargets));
+      localStorage.setItem(KEYS.QUEUE, JSON.stringify(offlineQueue));
+      updateQueueBadge();
+    }
+
+    // ============================================================================
+    // FORMATTER & HELPERS
+    // ============================================================================
+    function fmtNum(n) {
+      return Math.round(Number(n) || 0).toLocaleString('id-ID');
+    }
+
+    function fmtRp(n) {
+      const num = Number(n) || 0;
+      const sign = num < 0 ? '-' : '';
+      return sign + 'Rp ' + Math.round(Math.abs(num)).toLocaleString('id-ID');
+    }
+
+    function fmtShortRp(n) {
+      const num = Number(n) || 0;
+      const sign = num < 0 ? '-' : '';
+      const abs = Math.abs(num);
+      if (abs >= 1e9) return sign + 'Rp ' + (abs / 1e9).toFixed(2).replace('.', ',') + ' M';
+      if (abs >= 1e6) return sign + 'Rp ' + (abs / 1e6).toFixed(1).replace('.', ',') + ' Jt';
+      if (abs >= 1e3) return sign + 'Rp ' + Math.round(abs / 1e3) + ' Rb';
+      return sign + 'Rp ' + Math.round(abs);
+    }
+
+    function formatRupiahInput(el) {
+      const digits = el.value.replace(/\D/g, '');
+      el.value = digits ? Number(digits).toLocaleString('id-ID') : '';
+    }
+
+    function parseRupiah(str) {
+      if (!str) return 0;
+      return Number(String(str).replace(/\D/g, '')) || 0;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'pointer-events-none');
+      t.classList.add('opacity-100');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => {
+        t.classList.add('opacity-0', 'pointer-events-none');
+        t.classList.remove('opacity-100');
+      }, 2700);
+    }
+
+    function copyToClipboard(txt, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMsg || 'Berhasil disalin!');
+      } catch (e) {
+        showToast('Gagal menyalin.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ============================================================================
+    // NAVIGASI 3 DASHBOARD
+    // ============================================================================
+    function switchDashboard(id) {
+      ['dash1', 'dash2', 'dash3'].forEach(d => {
+        document.getElementById(d).classList.toggle('hidden', d !== id);
+        const navBtn = document.getElementById('nav' + d.charAt(0).toUpperCase() + d.slice(1));
+        if (d === id) {
+          navBtn.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 text-white border-2 border-yellow-300 shadow-md transition flex items-center justify-center gap-2 cursor-pointer';
+        } else {
+          navBtn.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-red-800 border-2 border-red-200 hover:border-yellow-400 hover:bg-yellow-50/60 transition flex items-center justify-center gap-2 cursor-pointer';
+        }
+      });
+
+      document.getElementById('globalFilterBar').classList.toggle('hidden', id !== 'dash1');
+
+      if (id === 'dash1') renderDashboard1();
+      if (id === 'dash2') {
+        document.getElementById('inDate').value = cutoffDate;
+        prefillSalesForm();
+      }
+      if (id === 'dash3') populateTargetInputs();
+    }
+
+    // ============================================================================
+    // DROPDOWN TOKO & STAFF + SEARCH
+    // ============================================================================
+    function populateFilterDropdowns() {
+      const tokoSel = document.getElementById('filterToko');
+      const tokos = Object.keys(STORE_STAFF_MAP);
+      tokoSel.innerHTML = '<option value="ALL">Semua Toko (11 Toko)</option>' +
+        tokos.map(t => `<option value="${t}">${t}</option>`).join('');
+
+      populateStaffFilterDropdown('ALL');
+
+      // Form Dashboard 2 & 3
+      const inToko = document.getElementById('inToko');
+      const tgtToko = document.getElementById('tgtToko');
+      const tokoOptions = tokos.map(t => `<option value="${t}">${t}</option>`).join('');
+      inToko.innerHTML = tokoOptions;
+      tgtToko.innerHTML = tokoOptions;
+
+      onInputTokoChange();
+      onTargetTokoChange();
+    }
+
+    function populateStaffFilterDropdown(tokoVal) {
+      const staffSel = document.getElementById('filterStaff');
+      const current = staffSel.value;
+      const list = tokoVal === 'ALL'
+        ? ALL_STAFF_RECORDS.map(x => x.staff)
+        : (STORE_STAFF_MAP[tokoVal] || []);
+
+      staffSel.innerHTML = '<option value="ALL">Semua Staff</option>' +
+        list.map(s => `<option value="${s}">${s}</option>`).join('');
+
+      if (list.includes(current)) {
+        staffSel.value = current;
+      } else {
+        staffSel.value = 'ALL';
+      }
+    }
+
+    function onFilterTokoChange() {
+      const tokoVal = document.getElementById('filterToko').value;
+      populateStaffFilterDropdown(tokoVal);
+      renderDashboard1();
+    }
+
+    function handleSearchInput() {
+      renderDashboard1();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchTokoStaff').value = '';
+      document.getElementById('filterToko').value = 'ALL';
+      populateStaffFilterDropdown('ALL');
+      document.getElementById('filterStaff').value = 'ALL';
+      renderDashboard1();
+    }
+
+    function onCutoffDateChange(val) {
+      if (!val) return;
+      cutoffDate = val;
+      document.getElementById('inDate').value = val;
+      renderDashboard1();
+    }
+
+    function getActiveStaffList() {
+      const query = (document.getElementById('searchTokoStaff').value || '').trim().toLowerCase();
+      const tokoFilter = document.getElementById('filterToko').value;
+      const staffFilter = document.getElementById('filterStaff').value;
+
+      return ALL_STAFF_RECORDS.filter(rec => {
+        if (tokoFilter !== 'ALL' && rec.toko !== tokoFilter) return false;
+        if (staffFilter !== 'ALL' && rec.staff !== staffFilter) return false;
+        if (query) {
+          const matchToko = rec.toko.toLowerCase().includes(query);
+          const matchStaff = rec.staff.toLowerCase().includes(query);
+          if (!matchToko && !matchStaff) return false;
+        }
+        return true;
+      });
+    }
+
+    // ============================================================================
+    // KALKULASI METRIK MTD, ESTIMASI, % EST VS TARGET, GAP & DAILY TARGET
+    // ============================================================================
+    function getMonthMeta(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const totalDays = new Date(y, m, 0).getDate();
+      const elapsedDays = Math.max(1, d);
+      const remainingDays = Math.max(1, totalDays - d);
+      const estFactor = totalDays / elapsedDays;
+      return { totalDays, elapsedDays, remainingDays, estFactor };
+    }
+
+    function emptyMetrics() {
+      return {
+        devQty: 0, devVal: 0,
+        accQty: 0, accVal: 0,
+        boltQty: 0, boltVal: 0,
+        isatQty: 0, isatVal: 0,
+        xlQty: 0, xlVal: 0,
+        tselQty: 0, tselVal: 0,
+        tvQty: 0, tvVal: 0,
+        laptopQty: 0, laptopVal: 0
+      };
+    }
+
+    function aggregateMTD(staffSet, dateStr) {
+      const prefix = dateStr.slice(0, 7);
+      const m = emptyMetrics();
+      reports.forEach(r => {
+        if (!staffSet.has(r.staff)) return;
+        if (r.date.startsWith(prefix) && r.date <= dateStr) {
+          m.devQty += Number(r.devQty) || 0;
+          m.devVal += Number(r.devVal) || 0;
+          m.accQty += Number(r.accQty) || 0;
+          m.accVal += Number(r.accVal) || 0;
+          m.boltQty += Number(r.boltQty) || 0;
+          m.boltVal += Number(r.boltVal) || 0;
+          m.isatQty += Number(r.isatQty) || 0;
+          m.isatVal += Number(r.isatVal) || 0;
+          m.xlQty += Number(r.xlQty) || 0;
+          m.xlVal += Number(r.xlVal) || 0;
+          m.tselQty += Number(r.tselQty) || 0;
+          m.tselVal += Number(r.tselVal) || 0;
+          m.tvQty += Number(r.tvQty) || 0;
+          m.tvVal += Number(r.tvVal) || 0;
+          m.laptopQty += Number(r.laptopQty) || 0;
+          m.laptopVal += Number(r.laptopVal) || 0;
+        }
+      });
+      return m;
+    }
+
+    function aggregateTargets(activeStaffList) {
+      const t = emptyMetrics();
+      activeStaffList.forEach(({ toko, staff }) => {
+        const st = staffTargets[staff] || createDefaultStaffTarget(toko, staff);
+        t.devQty += Number(st.devQty) || 0;
+        t.devVal += Number(st.devVal) || 0;
+        t.accQty += Number(st.accQty) || 0;
+        t.accVal += Number(st.accVal) || 0;
+        t.boltQty += Number(st.boltQty) || 0;
+        t.boltVal += Number(st.boltVal) || 0;
+        t.isatQty += Number(st.isatQty) || 0;
+        t.isatVal += Number(st.isatVal) || 0;
+        t.xlQty += Number(st.xlQty) || 0;
+        t.xlVal += Number(st.xlVal) || 0;
+        t.tselQty += Number(st.tselQty) || 0;
+        t.tselVal += Number(st.tselVal) || 0;
+        t.tvQty += Number(st.tvQty) || 0;
+        t.tvVal += Number(st.tvVal) || 0;
+        t.laptopQty += Number(st.laptopQty) || 0;
+        t.laptopVal += Number(st.laptopVal) || 0;
+      });
+      return t;
+    }
+
+    // ============================================================================
+    // RENDER DASHBOARD 1 (8 KATEGORI + TABEL STAFF)
+    // ============================================================================
+    function buildStandardCategoryCard({ title, badge, mtdQty, mtdVal, tgtQty, tgtVal, meta, extraBlockHtml = '' }) {
+      const estQty = mtdQty * meta.estFactor;
+      const estVal = mtdVal * meta.estFactor;
+
+      const pctEstVal = tgtVal > 0 ? (estVal / tgtVal) * 100 : 0;
+      const pctEstQty = tgtQty > 0 ? (estQty / tgtQty) * 100 : 0;
+
+      const gapVal = Math.max(0, tgtVal - mtdVal);
+      const gapQty = Math.max(0, tgtQty - mtdQty);
+
+      const dailyNeedVal = gapVal / meta.remainingDays;
+      const dailyNeedQty = gapQty / meta.remainingDays;
+
+      const isOnTrack = pctEstVal >= 100;
+
+      return `
+        <div class="card-ef p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <!-- HEADER KATEGORI -->
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-red-100">
+              <h3 class="text-sm sm:text-base font-extrabold text-red-900">${title}</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${isOnTrack ? 'bg-yellow-300 text-red-950' : 'bg-red-100 text-red-800'}">
+                ${badge}
+              </span>
+            </div>
+
+            <!-- MTD & ESTIMASI AKHIR BULAN -->
+            <div class="grid grid-cols-2 gap-2.5 mb-3">
+              <div class="bg-red-50/70 border border-red-100 rounded-xl p-2.5">
+                <div class="text-[10px] font-extrabold uppercase text-red-700">MTD</div>
+                <div class="text-sm sm:text-base font-extrabold text-gray-900 mt-0.5">${fmtShortRp(mtdVal)}</div>
+                <div class="text-[11px] font-bold text-gray-600">${fmtNum(mtdQty)} Qty</div>
+              </div>
+
+              <div class="bg-yellow-50 border border-yellow-300 rounded-xl p-2.5">
+                <div class="text-[10px] font-extrabold uppercase text-amber-900">Est. Akhir Bulan</div>
+                <div class="text-sm sm:text-base font-extrabold text-red-900 mt-0.5">${fmtShortRp(estVal)}</div>
+                <div class="text-[11px] font-bold text-amber-900">${fmtNum(Math.round(estQty))} Qty</div>
+              </div>
+            </div>
+
+            <!-- % ESTIMASI VS TARGET -->
+            <div class="bg-gray-50 border border-gray-200/80 rounded-xl p-2.5 mb-2.5">
+              <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                <span class="text-gray-700">% Estimasi vs Target</span>
+                <span class="${pctEstVal >= 100 ? 'text-red-700' : 'text-gray-900'}">${pctEstVal.toFixed(1)}% (Val) · ${pctEstQty.toFixed(1)}% (Qty)</span>
+              </div>
+              <div class="w-full h-2 bg-red-100 rounded-full overflow-hidden">
+                <div class="h-full ${pctEstVal >= 100 ? 'bg-yellow-400' : 'bg-red-600'}" style="width: ${Math.min(100, Math.max(0, pctEstVal))}%"></div>
+              </div>
+              <div class="text-[10px] text-gray-500 mt-1">
+                Target: ${fmtShortRp(tgtVal)} (${fmtNum(tgtQty)} Qty)
+              </div>
+            </div>
+
+            <!-- KEKURANGAN VS TARGET & TARGET DAILY -->
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="rounded-xl border ${gapVal === 0 && gapQty === 0 ? 'bg-yellow-50 border-yellow-300 text-red-950' : 'bg-red-50 border-red-200 text-red-900'} p-2.5">
+                <div class="text-[10px] font-extrabold uppercase opacity-80">Kekurangan vs Target</div>
+                <div class="font-extrabold mt-0.5">${gapVal === 0 ? 'Tercapai!' : fmtShortRp(gapVal)}</div>
+                <div class="text-[11px] font-bold">${gapQty === 0 ? '0 Qty' : fmtNum(gapQty) + ' Qty'}</div>
+              </div>
+
+              <div class="rounded-xl border border-yellow-300 bg-yellow-50/70 p-2.5">
+                <div class="text-[10px] font-extrabold uppercase text-amber-900">Target Daily (${meta.remainingDays} hr)</div>
+                <div class="font-extrabold text-red-900 mt-0.5">${fmtShortRp(dailyNeedVal)}/hr</div>
+                <div class="text-[11px] font-bold text-amber-900">${dailyNeedQty.toFixed(1)} Qty/hr</div>
+              </div>
+            </div>
+
+            ${extraBlockHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildTvLaptopCard({ title, mtdQty, mtdVal, meta }) {
+      const estQty = mtdQty * meta.estFactor;
+      const estVal = mtdVal * meta.estFactor;
+      return `
+        <div class="card-ef-yellow p-4 sm:p-5">
+          <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-yellow-200">
+            <h3 class="text-sm sm:text-base font-extrabold text-red-900">${title}</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-600 text-yellow-200">
+              MTD &amp; ESTIMASI
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white border border-red-100 rounded-xl p-3">
+              <div class="text-[11px] font-extrabold uppercase text-red-700">MTD</div>
+              <div class="text-base sm:text-lg font-extrabold text-gray-900 mt-0.5">${fmtShortRp(mtdVal)}</div>
+              <div class="text-xs font-bold text-gray-600 mt-0.5">${fmtNum(mtdQty)} Unit</div>
+            </div>
+            <div class="bg-yellow-50 border border-yellow-300 rounded-xl p-3">
+              <div class="text-[11px] font-extrabold uppercase text-amber-900">Estimasi Akhir Bulan</div>
+              <div class="text-base sm:text-lg font-extrabold text-red-900 mt-0.5">${fmtShortRp(estVal)}</div>
+              <div class="text-xs font-bold text-amber-900 mt-0.5">${fmtNum(Math.round(estQty))} Unit</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDashboard1() {
+      const activeStaff = getActiveStaffList();
+      const staffSet = new Set(activeStaff.map(x => x.staff));
+      const meta = getMonthMeta(cutoffDate);
+
+      const tokoVal = document.getElementById('filterToko').value;
+      const staffVal = document.getElementById('filterStaff').value;
+      const qVal = (document.getElementById('searchTokoStaff').value || '').trim();
+
+      document.getElementById('periodInfoBadge').textContent =
+        `Hari ke-${meta.elapsedDays} / ${meta.totalDays} · Sisa: ${meta.remainingDays} hari`;
+
+      const tokoLabel = tokoVal === 'ALL' ? 'Semua Toko (11)' : tokoVal;
+      const staffLabel = staffVal === 'ALL' ? `${activeStaff.length} Staff` : staffVal;
+      const searchLabel = qVal ? ` · Pencarian: "${qVal}"` : '';
+      document.getElementById('scopeText').textContent =
+        `Cakupan: ${tokoLabel} · ${staffLabel}${searchLabel}`;
+
+      const mtd = aggregateMTD(staffSet, cutoffDate);
+      const tgt = aggregateTargets(activeStaff);
+
+      // % AR & % SOB untuk Accessories & Bolttech
+      const accAR = mtd.devQty > 0 ? (mtd.accQty / mtd.devQty) * 100 : 0;
+      const accSOB = mtd.devVal > 0 ? (mtd.accVal / mtd.devVal) * 100 : 0;
+
+      const boltAR = mtd.devQty > 0 ? (mtd.boltQty / mtd.devQty) * 100 : 0;
+      const boltSOB = mtd.devVal > 0 ? (mtd.boltVal / mtd.devVal) * 100 : 0;
+
+      const accExtraHtml = `
+        <div class="mt-2.5 pt-2.5 border-t border-red-100 grid grid-cols-2 gap-2 text-xs">
+          <div class="bg-red-600 text-white rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+            <span class="font-bold text-yellow-200">% AR:</span>
+            <span class="font-extrabold">${accAR.toFixed(1)}%</span>
+          </div>
+          <div class="bg-yellow-300 text-red-950 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+            <span class="font-bold">% SOB:</span>
+            <span class="font-extrabold">${accSOB.toFixed(1)}%</span>
+          </div>
+        </div>
+        <div class="text-[10px] text-gray-500 mt-1">
+          AR = Qty Acc (${fmtNum(mtd.accQty)}) ÷ Qty Device (${fmtNum(mtd.devQty)}) · SOB = Val Acc ÷ Val Device
+        </div>
+      `;
+
+      const boltExtraHtml = `
+        <div class="mt-2.5 pt-2.5 border-t border-red-100 grid grid-cols-2 gap-2 text-xs">
+          <div class="bg-red-600 text-white rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+            <span class="font-bold text-yellow-200">% AR:</span>
+            <span class="font-extrabold">${boltAR.toFixed(1)}%</span>
+          </div>
+          <div class="bg-yellow-300 text-red-950 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+            <span class="font-bold">% SOB:</span>
+            <span class="font-extrabold">${boltSOB.toFixed(1)}%</span>
+          </div>
+        </div>
+        <div class="text-[10px] text-gray-500 mt-1">
+          AR = Qty Bolttech (${fmtNum(mtd.boltQty)}) ÷ Qty Device (${fmtNum(mtd.devQty)}) · SOB = Val Bolttech ÷ Val Device
+        </div>
+      `;
+
+      const cards = [
+        buildStandardCategoryCard({
+          title: '1. Performance Device',
+          badge: 'DEVICE',
+          mtdQty: mtd.devQty, mtdVal: mtd.devVal,
+          tgtQty: tgt.devQty, tgtVal: tgt.devVal,
+          meta
+        }),
+        buildStandardCategoryCard({
+          title: '2. Performance Accessories',
+          badge: 'ACC + AR/SOB',
+          mtdQty: mtd.accQty, mtdVal: mtd.accVal,
+          tgtQty: tgt.accQty, tgtVal: tgt.accVal,
+          meta,
+          extraBlockHtml: accExtraHtml
+        }),
+        buildStandardCategoryCard({
+          title: '3. Performance Bolttech',
+          badge: 'BOLT + AR/SOB',
+          mtdQty: mtd.boltQty, mtdVal: mtd.boltVal,
+          tgtQty: tgt.boltQty, tgtVal: tgt.boltVal,
+          meta,
+          extraBlockHtml: boltExtraHtml
+        }),
+        buildStandardCategoryCard({
+          title: '4. Performance Indosat',
+          badge: 'INDOSAT',
+          mtdQty: mtd.isatQty, mtdVal: mtd.isatVal,
+          tgtQty: tgt.isatQty, tgtVal: tgt.isatVal,
+          meta
+        }),
+        buildStandardCategoryCard({
+          title: '5. Performance XL',
+          badge: 'XL',
+          mtdQty: mtd.xlQty, mtdVal: mtd.xlVal,
+          tgtQty: tgt.xlQty, tgtVal: tgt.xlVal,
+          meta
+        }),
+        buildStandardCategoryCard({
+          title: '6. Performance Telkomsel',
+          badge: 'TELKOMSEL',
+          mtdQty: mtd.tselQty, mtdVal: mtd.tselVal,
+          tgtQty: tgt.tselQty, tgtVal: tgt.tselVal,
+          meta
+        })
+      ];
+
+      document.getElementById('mainCategoriesGrid').innerHTML = cards.join('');
+
+      document.getElementById('tvLaptopGrid').innerHTML =
+        buildTvLaptopCard({ title: '7. Performance TV', mtdQty: mtd.tvQty, mtdVal: mtd.tvVal, meta }) +
+        buildTvLaptopCard({ title: '8. Performance Laptop', mtdQty: mtd.laptopQty, mtdVal: mtd.laptopVal, meta });
+
+      renderStaffTable(activeStaff, mtd);
+    }
+
+    function renderStaffTable(activeStaff, totalMtd) {
+      document.getElementById('staffTableCount').textContent = activeStaff.length;
+      const tbody = document.getElementById('staffDetailTbody');
+
+      if (activeStaff.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" class="py-6 text-center font-bold text-gray-500">Tidak ada toko atau staff yang cocok dengan filter/pencarian.</td></tr>`;
+        document.getElementById('staffDetailTfoot').innerHTML = '';
+        return;
+      }
+
+      tbody.innerHTML = activeStaff.map(({ toko, staff }) => {
+        const sMtd = aggregateMTD(new Set([staff]), cutoffDate);
+        const accAR = sMtd.devQty > 0 ? ((sMtd.accQty / sMtd.devQty) * 100).toFixed(1) : '0.0';
+        const accSOB = sMtd.devVal > 0 ? ((sMtd.accVal / sMtd.devVal) * 100).toFixed(1) : '0.0';
+        const boltAR = sMtd.devQty > 0 ? ((sMtd.boltQty / sMtd.devQty) * 100).toFixed(1) : '0.0';
+        const boltSOB = sMtd.devVal > 0 ? ((sMtd.boltVal / sMtd.devVal) * 100).toFixed(1) : '0.0';
+
+        return `
+          <tr class="hover:bg-yellow-50/60 transition">
+            <td class="py-2.5 px-3 sticky left-0 bg-white z-10 border-r border-red-50">
+              <div class="font-extrabold text-gray-900">${staff}</div>
+              <div class="text-[10px] font-bold text-red-700">${toko}</div>
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              <div class="font-extrabold text-gray-900">${fmtShortRp(sMtd.devVal)}</div>
+              <div class="text-[10px] text-gray-500">${sMtd.devQty}u</div>
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              <div class="font-bold text-gray-800">${fmtShortRp(sMtd.accVal)}</div>
+              <div class="text-[10px] text-gray-500">${sMtd.accQty}u</div>
+            </td>
+            <td class="py-2.5 px-3 text-center bg-red-50/40 font-bold text-red-900">
+              <div>AR ${accAR}%</div>
+              <div class="text-[10px]">SOB ${accSOB}%</div>
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              <div class="font-bold text-gray-800">${fmtShortRp(sMtd.boltVal)}</div>
+              <div class="text-[10px] text-gray-500">${sMtd.boltQty}u</div>
+            </td>
+            <td class="py-2.5 px-3 text-center bg-red-50/40 font-bold text-red-900">
+              <div>AR ${boltAR}%</div>
+              <div class="text-[10px]">SOB ${boltSOB}%</div>
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              <div class="font-bold text-gray-800">${fmtShortRp(sMtd.isatVal)}</div>
+              <div class="text-[10px] text-gray-500">${sMtd.isatQty}u</div>
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              <div class="font-bold text-gray-800">${fmtShortRp(sMtd.xlVal)}</div>
+              <div class="text-[10px] text-gray-500">${sMtd.xlQty}u</div>
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              <div class="font-bold text-gray-800">${fmtShortRp(sMtd.tselVal)}</div>
+              <div class="text-[10px] text-gray-500">${sMtd.tselQty}u</div>
+            </td>
+            <td class="py-2.5 px-3 text-right bg-yellow-50/50">
+              <div class="font-bold text-gray-900">${fmtShortRp(sMtd.tvVal)}</div>
+              <div class="text-[10px] text-gray-600">${sMtd.tvQty}u</div>
+            </td>
+            <td class="py-2.5 px-3 text-right bg-yellow-50/50">
+              <div class="font-bold text-gray-900">${fmtShortRp(sMtd.laptopVal)}</div>
+              <div class="text-[10px] text-gray-600">${sMtd.laptopQty}u</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const totAccAR = totalMtd.devQty > 0 ? ((totalMtd.accQty / totalMtd.devQty) * 100).toFixed(1) : '0.0';
+      const totAccSOB = totalMtd.devVal > 0 ? ((totalMtd.accVal / totalMtd.devVal) * 100).toFixed(1) : '0.0';
+      const totBoltAR = totalMtd.devQty > 0 ? ((totalMtd.boltQty / totalMtd.devQty) * 100).toFixed(1) : '0.0';
+      const totBoltSOB = totalMtd.devVal > 0 ? ((totalMtd.boltVal / totalMtd.devVal) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('staffDetailTfoot').innerHTML = `
+        <tr>
+          <td class="py-3 px-3 sticky left-0 bg-yellow-100 z-10">TOTAL TERFILTER</td>
+          <td class="py-3 px-3 text-right">${fmtShortRp(totalMtd.devVal)}<div class="text-[10px]">${totalMtd.devQty}u</div></td>
+          <td class="py-3 px-3 text-right">${fmtShortRp(totalMtd.accVal)}<div class="text-[10px]">${totalMtd.accQty}u</div></td>
+          <td class="py-3 px-3 text-center">AR ${totAccAR}%<div class="text-[10px]">SOB ${totAccSOB}%</div></td>
+          <td class="py-3 px-3 text-right">${fmtShortRp(totalMtd.boltVal)}<div class="text-[10px]">${totalMtd.boltQty}u</div></td>
+          <td class="py-3 px-3 text-center">AR ${totBoltAR}%<div class="text-[10px]">SOB ${totBoltSOB}%</div></td>
+          <td class="py-3 px-3 text-right">${fmtShortRp(totalMtd.isatVal)}<div class="text-[10px]">${totalMtd.isatQty}u</div></td>
+          <td class="py-3 px-3 text-right">${fmtShortRp(totalMtd.xlVal)}<div class="text-[10px]">${totalMtd.xlQty}u</div></td>
+          <td class="py-3 px-3 text-right">${fmtShortRp(totalMtd.tselVal)}<div class="text-[10px]">${totalMtd.tselQty}u</div></td>
+          <td class="py-3 px-3 text-right">${fmtShortRp(totalMtd.tvVal)}<div class="text-[10px]">${totalMtd.tvQty}u</div></td>
+          <td class="py-3 px-3 text-right">${fmtShortRp(totalMtd.laptopVal)}<div class="text-[10px]">${totalMtd.laptopQty}u</div></td>
+        </tr>
+      `;
+    }
+
+    // ============================================================================
+    // DASHBOARD 2: INPUT PENJUALAN STAFF (QTY & VALUE)
+    // ============================================================================
+    function onInputTokoChange() {
+      const toko = document.getElementById('inToko').value;
+      const staffSel = document.getElementById('inStaff');
+      const list = STORE_STAFF_MAP[toko] || [];
+      staffSel.innerHTML = list.map(s => `<option value="${s}">${s}</option>`).join('');
+      prefillSalesForm();
+    }
+
+    function updateFormARandSOB() {
+      const devQty = Number(document.getElementById('inDevQty').value) || 0;
+      const devVal = parseRupiah(document.getElementById('inDevVal').value);
+      const accQty = Number(document.getElementById('inAccQty').value) || 0;
+      const accVal = parseRupiah(document.getElementById('inAccVal').value);
+      const boltQty = Number(document.getElementById('inBoltQty').value) || 0;
+      const boltVal = parseRupiah(document.getElementById('inBoltVal').value);
+
+      document.getElementById('prevAccAR').textContent = (devQty > 0 ? (accQty / devQty) * 100 : 0).toFixed(1) + '%';
+      document.getElementById('prevAccSOB').textContent = (devVal > 0 ? (accVal / devVal) * 100 : 0).toFixed(1) + '%';
+      document.getElementById('prevBoltAR').textContent = (devQty > 0 ? (boltQty / devQty) * 100 : 0).toFixed(1) + '%';
+      document.getElementById('prevBoltSOB').textContent = (devVal > 0 ? (boltVal / devVal) * 100 : 0).toFixed(1) + '%';
+    }
+
+    function clearSalesFields() {
+      [
+        'inDevQty', 'inDevVal', 'inAccQty', 'inAccVal',
+        'inBoltQty', 'inBoltVal', 'inIsatQty', 'inIsatVal',
+        'inXlQty', 'inXlVal', 'inTselQty', 'inTselVal',
+        'inTvQty', 'inTvVal', 'inLaptopQty', 'inLaptopVal'
+      ].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      updateFormARandSOB();
+    }
+
+    function prefillSalesForm() {
+      const staff = document.getElementById('inStaff').value;
+      const date = document.getElementById('inDate').value || cutoffDate;
+      const existing = reports.find(r => r.date === date && r.staff === staff);
+      const notice = document.getElementById('existingSalesNotice');
+
+      if (existing) {
+        notice.classList.remove('hidden');
+        document.getElementById('inDevQty').value = existing.devQty || '';
+        document.getElementById('inDevVal').value = existing.devVal ? Number(existing.devVal).toLocaleString('id-ID') : '';
+        document.getElementById('inAccQty').value = existing.accQty || '';
+        document.getElementById('inAccVal').value = existing.accVal ? Number(existing.accVal).toLocaleString('id-ID') : '';
+        document.getElementById('inBoltQty').value = existing.boltQty || '';
+        document.getElementById('inBoltVal').value = existing.boltVal ? Number(existing.boltVal).toLocaleString('id-ID') : '';
+        document.getElementById('inIsatQty').value = existing.isatQty || '';
+        document.getElementById('inIsatVal').value = existing.isatVal ? Number(existing.isatVal).toLocaleString('id-ID') : '';
+        document.getElementById('inXlQty').value = existing.xlQty || '';
+        document.getElementById('inXlVal').value = existing.xlVal ? Number(existing.xlVal).toLocaleString('id-ID') : '';
+        document.getElementById('inTselQty').value = existing.tselQty || '';
+        document.getElementById('inTselVal').value = existing.tselVal ? Number(existing.tselVal).toLocaleString('id-ID') : '';
+        document.getElementById('inTvQty').value = existing.tvQty || '';
+        document.getElementById('inTvVal').value = existing.tvVal ? Number(existing.tvVal).toLocaleString('id-ID') : '';
+        document.getElementById('inLaptopQty').value = existing.laptopQty || '';
+        document.getElementById('inLaptopVal').value = existing.laptopVal ? Number(existing.laptopVal).toLocaleString('id-ID') : '';
+      } else {
+        notice.classList.add('hidden');
+        clearSalesFields();
+      }
+      updateFormARandSOB();
+      renderInputHistory(date);
+    }
+
+    function renderInputHistory(dateStr) {
+      document.getElementById('inputHistoryDateLabel').textContent = `Tanggal: ${dateStr}`;
+      const dayList = reports.filter(r => r.date === dateStr);
+      const box = document.getElementById('inputHistoryList');
+
+      if (dayList.length === 0) {
+        box.innerHTML = `<div class="text-xs text-gray-500 bg-white/80 p-3 rounded-xl border border-yellow-200">Belum ada input penjualan pada tanggal ini.</div>`;
+        return;
+      }
+
+      box.innerHTML = dayList.map(item => `
+        <div class="bg-white p-3 rounded-xl border border-red-100 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-gray-900">${item.staff}</span>
+            <button type="button" onclick="loadItemToForm('${item.toko}', '${item.staff}', '${item.date}')" class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-yellow-200 text-red-950 hover:bg-yellow-300 cursor-pointer">
+              Edit
+            </button>
+          </div>
+          <div class="text-[10px] font-bold text-red-700">${item.toko}</div>
+          <div class="mt-1.5 text-[11px] text-gray-700 flex flex-wrap gap-x-3 gap-y-0.5">
+            <span>Dev: <b>${item.devQty}u</b> (${fmtShortRp(item.devVal)})</span>
+            <span>Acc: <b>${item.accQty}u</b></span>
+            <span>Bolt: <b>${item.boltQty}u</b></span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadItemToForm(toko, staff, date) {
+      document.getElementById('inToko').value = toko;
+      onInputTokoChange();
+      document.getElementById('inStaff').value = staff;
+      document.getElementById('inDate').value = date;
+      prefillSalesForm();
+    }
+
+    async function handleSalesSubmit(e) {
+      e.preventDefault();
+      const toko = document.getElementById('inToko').value;
+      const staff = document.getElementById('inStaff').value;
+      const date = document.getElementById('inDate').value;
+
+      const item = {
+        id: `${date}_${staff}`,
+        date,
+        toko,
+        staff,
+        devQty: Number(document.getElementById('inDevQty').value) || 0,
+        devVal: parseRupiah(document.getElementById('inDevVal').value),
+        accQty: Number(document.getElementById('inAccQty').value) || 0,
+        accVal: parseRupiah(document.getElementById('inAccVal').value),
+        boltQty: Number(document.getElementById('inBoltQty').value) || 0,
+        boltVal: parseRupiah(document.getElementById('inBoltVal').value),
+        isatQty: Number(document.getElementById('inIsatQty').value) || 0,
+        isatVal: parseRupiah(document.getElementById('inIsatVal').value),
+        xlQty: Number(document.getElementById('inXlQty').value) || 0,
+        xlVal: parseRupiah(document.getElementById('inXlVal').value),
+        tselQty: Number(document.getElementById('inTselQty').value) || 0,
+        tselVal: parseRupiah(document.getElementById('inTselVal').value),
+        tvQty: Number(document.getElementById('inTvQty').value) || 0,
+        tvVal: parseRupiah(document.getElementById('inTvVal').value),
+        laptopQty: Number(document.getElementById('inLaptopQty').value) || 0,
+        laptopVal: parseRupiah(document.getElementById('inLaptopVal').value)
+      };
+
+      const idx = reports.findIndex(r => r.date === date && r.staff === staff);
+      if (idx >= 0) reports[idx] = item;
+      else reports.push(item);
+
+      cutoffDate = date;
+      document.getElementById('cutoffDate').value = date;
+      saveStorage();
+      renderInputHistory(date);
+      renderDashboard1();
+
+      const btn = document.getElementById('btnSubmitSales');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Mengirim ke Google Sheets...';
+
+      if (!gasUrl) {
+        upsertQueueItem(item);
+        btn.disabled = false;
+        btn.innerHTML = orig;
+        showToast('Tersimpan lokal & antrean. Pasang URL Google Sheets di menu Setup.');
+        return;
+      }
+
+      try {
+        const res = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'upsertSales', item })
+        });
+        const out = await res.json();
+        if (out.status === 'ok') {
+          offlineQueue = offlineQueue.filter(q => q.id !== item.id);
+          saveStorage();
+          updateConnStatus(true, 'Terhubung ke Google Sheets');
+          showToast(`✅ Data ${staff} berhasil masuk ke Google Sheets!`);
+          await syncAllWithCloud(false);
+        } else {
+          throw new Error(out.message);
+        }
+      } catch (err) {
+        upsertQueueItem(item);
+        updateConnStatus(false, 'Mode Offline (Masuk Antrean)');
+        showToast('⚠️ Gagal kirim langsung. Data aman di Antrean Sync.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    }
+
+    function upsertQueueItem(item) {
+      const qIdx = offlineQueue.findIndex(q => q.id === item.id);
+      if (qIdx >= 0) offlineQueue[qIdx] = item;
+      else offlineQueue.push(item);
+      saveStorage();
+    }
+
+    // ============================================================================
+    // DASHBOARD 3: SUBMIT TARGET STAFF
+    // ============================================================================
+    function onTargetTokoChange() {
+      const toko = document.getElementById('tgtToko').value;
+      const sel = document.getElementById('tgtStaff');
+      const list = STORE_STAFF_MAP[toko] || [];
+      sel.innerHTML = list.map(s => `<option value="${s}">${s}</option>`).join('');
+      populateTargetInputs();
+    }
+
+    function populateTargetInputs() {
+      const toko = document.getElementById('tgtToko').value;
+      const staff = document.getElementById('tgtStaff').value;
+      const t = staffTargets[staff] || createDefaultStaffTarget(toko, staff);
+
+      document.getElementById('tgtDevQty').value = t.devQty ?? 0;
+      document.getElementById('tgtDevVal').value = Number(t.devVal || 0).toLocaleString('id-ID');
+      document.getElementById('tgtAccQty').value = t.accQty ?? 0;
+      document.getElementById('tgtAccVal').value = Number(t.accVal || 0).toLocaleString('id-ID');
+      document.getElementById('tgtBoltQty').value = t.boltQty ?? 0;
+      document.getElementById('tgtBoltVal').value = Number(t.boltVal || 0).toLocaleString('id-ID');
+      document.getElementById('tgtIsatQty').value = t.isatQty ?? 0;
+      document.getElementById('tgtIsatVal').value = Number(t.isatVal || 0).toLocaleString('id-ID');
+      document.getElementById('tgtXlQty').value = t.xlQty ?? 0;
+      document.getElementById('tgtXlVal').value = Number(t.xlVal || 0).toLocaleString('id-ID');
+      document.getElementById('tgtTselQty').value = t.tselQty ?? 0;
+      document.getElementById('tgtTselVal').value = Number(t.tselVal || 0).toLocaleString('id-ID');
+      document.getElementById('tgtTvQty').value = t.tvQty ?? 0;
+      document.getElementById('tgtTvVal').value = Number(t.tvVal || 0).toLocaleString('id-ID');
+      document.getElementById('tgtLaptopQty').value = t.laptopQty ?? 0;
+      document.getElementById('tgtLaptopVal').value = Number(t.laptopVal || 0).toLocaleString('id-ID');
+    }
+
+    async function handleTargetSubmit(e) {
+      e.preventDefault();
+      const toko = document.getElementById('tgtToko').value;
+      const staff = document.getElementById('tgtStaff').value;
+
+      const targetObj = {
+        toko,
+        staff,
+        devQty: Number(document.getElementById('tgtDevQty').value) || 0,
+        devVal: parseRupiah(document.getElementById('tgtDevVal').value),
+        accQty: Number(document.getElementById('tgtAccQty').value) || 0,
+        accVal: parseRupiah(document.getElementById('tgtAccVal').value),
+        boltQty: Number(document.getElementById('tgtBoltQty').value) || 0,
+        boltVal: parseRupiah(document.getElementById('tgtBoltVal').value),
+        isatQty: Number(document.getElementById('tgtIsatQty').value) || 0,
+        isatVal: parseRupiah(document.getElementById('tgtIsatVal').value),
+        xlQty: Number(document.getElementById('tgtXlQty').value) || 0,
+        xlVal: parseRupiah(document.getElementById('tgtXlVal').value),
+        tselQty: Number(document.getElementById('tgtTselQty').value) || 0,
+        tselVal: parseRupiah(document.getElementById('tgtTselVal').value),
+        tvQty: Number(document.getElementById('tgtTvQty').value) || 0,
+        tvVal: parseRupiah(document.getElementById('tgtTvVal').value),
+        laptopQty: Number(document.getElementById('tgtLaptopQty').value) || 0,
+        laptopVal: parseRupiah(document.getElementById('tgtLaptopVal').value)
+      };
+
+      staffTargets[staff] = targetObj;
+      saveStorage();
+      renderDashboard1();
+
+      const btn = document.getElementById('btnSubmitTarget');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Menyimpan Target...';
+
+      if (!gasUrl) {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+        showToast(`Target ${staff} tersimpan lokal. Hubungkan Google Sheets untuk sync cloud.`);
+        return;
+      }
+
+      try {
+        const res = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'upsertTarget', target: targetObj })
+        });
+        const out = await res.json();
+        if (out.status === 'ok') {
+          updateConnStatus(true, 'Terhubung ke Google Sheets');
+          showToast(`🎯 Target ${staff} berhasil tersimpan ke Google Sheets!`);
+        } else {
+          throw new Error(out.message);
+        }
+      } catch (err) {
+        showToast('⚠️ Target tersimpan lokal, gagal sync ke Google Sheets.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    }
+
+    // ============================================================================
+    // GOOGLE SHEETS SYNC & MODAL SETUP
+    // ============================================================================
+    function updateConnStatus(connected, label) {
+      isCloudConnected = connected;
+      const badge = document.getElementById('connBadge');
+      const dot = document.getElementById('connDot');
+      const text = document.getElementById('connText');
+
+      if (connected) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-yellow-300 text-red-950';
+        dot.className = 'w-2 h-2 rounded-full bg-red-700';
+        text.textContent = label || 'Terhubung ke Google Sheets';
+      } else if (gasUrl) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-950/50 text-yellow-200 border border-yellow-300/40';
+        dot.className = 'w-2 h-2 rounded-full bg-yellow-300';
+        text.textContent = label || 'Mode Offline / Cek Koneksi';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 text-yellow-100 border border-yellow-200/40';
+        dot.className = 'w-2 h-2 rounded-full bg-yellow-300';
+        text.textContent = 'Mode Lokal / Belum Terhubung Sheets';
+      }
+    }
+
+    function updateQueueBadge() {
+      const b = document.getElementById('queueBadge');
+      const c = document.getElementById('queueCount');
+      if (offlineQueue.length > 0) {
+        b.classList.remove('hidden');
+        c.textContent = offlineQueue.length;
+      } else {
+        b.classList.add('hidden');
+      }
+    }
+
+    async function syncAllWithCloud(notify = false) {
+      if (!gasUrl) {
+        updateConnStatus(false);
+        if (notify) showToast('Masukkan URL Google Apps Script dulu di menu Setup.');
+        return false;
+      }
+
+      const icon = document.getElementById('syncIcon');
+      icon.classList.add('spin-anim');
+
+      try {
+        if (offlineQueue.length > 0) {
+          const pushRes = await fetch(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'upsertSales', items: offlineQueue })
+          });
+          const pushOut = await pushRes.json();
+          if (pushOut.status === 'ok') {
+            offlineQueue = [];
+            saveStorage();
+          }
+        }
+
+        const res = await fetch(`${gasUrl}?t=${Date.now()}`);
+        const data = await res.json();
+        if (data.status === 'ok') {
+          if (Array.isArray(data.reports)) reports = data.reports;
+          if (data.targets && typeof data.targets === 'object') {
+            staffTargets = { ...staffTargets, ...data.targets };
+            initDefaultTargets();
+          }
+
+          const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          localStorage.setItem(KEYS.LAST_SYNC, nowStr);
+          document.getElementById('lastSyncText').textContent = `Terakhir sync: ${nowStr}`;
+
+          saveStorage();
+          updateConnStatus(true, 'Terhubung ke Google Sheets');
+          renderDashboard1();
+          prefillSalesForm();
+          populateTargetInputs();
+          if (notify) showToast('✅ Berhasil sinkronisasi dengan Google Sheets!');
+          return true;
+        } else {
+          throw new Error(data.message);
+        }
+      } catch (err) {
+        console.error(err);
+        updateConnStatus(false, 'Mode Offline / Gagal Sync');
+        if (notify) showToast('Gagal terhubung ke Google Sheets. Cek URL & deployment.');
+        return false;
+      } finally {
+        icon.classList.remove('spin-anim');
+      }
+    }
+
+    function openSetupModal() {
+      document.getElementById('inputGasUrl').value = gasUrl;
+      refreshShareLinkUI();
+      const m = document.getElementById('setupModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeSetupModal() {
+      const m = document.getElementById('setupModal');
+      m.classList.add
